@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ajith Raju | Agentic AI Engineer</title>
+<meta name="claude:search" content="A personal portfolio website for an AI engineer, with home, about, experience, AI playground and contact sections. Visitors can open a floating chat assistant to ask about the engineer's background, try a text-to-SQL preview, rotate a 3D vector-space view and launch the live playground app. Colorful design with teal, peach, sky, deep blue and mint bands, like a modern developer portfolio.">
+<meta name="description" content="Ajith Raju, Agentic AI Engineer with 6+ years building production LLM, RAG and multi-agent systems for finance and healthcare. Try the live AI Playground.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ajith Raju | Agentic AI Engineer">
+<meta property="og:description" content="6+ years building production LLM, RAG and multi-agent systems for finance and healthcare. Try the live AI Playground.">
+<meta name="theme-color" content="#0f6e6a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff6b5a'/%3E%3Cstop offset='1' stop-color='%23ffc93c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='32' fill='url(%23g)'/%3E%3Ctext x='32' y='41' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='white' text-anchor='middle'%3EAR%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#14171c,#eef0f3);--mute:light-dark(#525866,#aab1bd);--line:light-dark(#d9dde3,#2c313a);--card:light-dark(#ffffff,#1b1f25);--coral:#ff6b5a;--sun:#ffc93c;--mint:#3ddc97;--sky:#3a86ff;--teal:#0f6e6a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:600;line-height:1.08;margin:0}h2{font-size:clamp(32px,5vw,48px)}h3{font-size:20px;line-height:1.25}
+a{color:inherit}p{margin:0 0 12px}.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:clamp(56px,8vw,104px) 0}.lead{font-size:18px;color:var(--mute);max-width:62ch;margin:14px 0 36px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border:2px solid currentColor;background:none;color:inherit;font:600 15px/1 inherit;text-decoration:none;cursor:pointer;border-radius:999px}
+.btn.fill{background:var(--coral);border-color:var(--coral);color:#fff}.btn.sun{background:var(--sun);border-color:var(--sun);color:#14171c}.btn.ink{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+button,input,textarea,select{font:inherit}input,textarea,select{font-size:16px}:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;background:var(--card);border:1px solid var(--line);font-size:14px;margin:0 6px 6px 0;border-radius:999px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px;scroll-behavior:smooth}.note{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:light-dark(#ffffffee,#121417ee);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
+nav .me{font-weight:700;font-size:19px;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
+nav .me i{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--coral),var(--sun));display:grid;place-items:center;font-style:normal;color:#fff;font-size:14px}
+nav .links{display:flex;gap:2px;overflow-x:auto}nav .links a{text-decoration:none;padding:10px 12px;font-weight:500;white-space:nowrap;color:var(--mute);border-radius:999px}nav .links a:hover{color:var(--ink);background:light-dark(#f0f2f5,#22262d)}
+@media(max-width:820px){nav .wrap{flex-wrap:wrap;gap:0;padding-bottom:4px}nav .links{width:100%;order:3}nav .me{min-height:54px}nav .btn{min-height:40px}}
+</style>
+<nav><div class="wrap">
+  <a class="me" href="#home"><i>AR</i>Ajith Raju</a>
+  <div class="links"><a href="#about">About</a><a href="#experience">Experience</a><a href="#playground">AI Playground</a><a href="#contact">Contact</a></div>
+  <a class="btn fill" href="#contact">Get in touch</a>
+</div></nav>
+
+<style>
+#home{background:linear-gradient(135deg,#0b4f57 0%,#0f6e6a 45%,#1d4e89 100%);color:#fff;padding-top:clamp(36px,5vw,72px);padding-bottom:0}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(42px,6.5vw,52px)}.hero .role{font-size:clamp(20px,2.4vw,24px);font-weight:500;margin:14px 0 18px;color:var(--sun)}
+.hero .sub{font-size:18px;color:#d7ebe9;max-width:46ch}
+.avail{display:inline-flex;gap:10px;align-items:center;font-size:14px;font-weight:600;margin-bottom:22px;padding:7px 14px;border-radius:999px;background:#ffffff1f}.avail i{width:9px;height:9px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px #3ddc9740}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.heroart{position:relative;aspect-ratio:1.15;width:100%;border-radius:24px;background:radial-gradient(circle at 30% 25%,#ffffff22,#ffffff08 60%);border:1px solid #ffffff26;color:#fff}
+.heroart canvas{position:absolute;inset:0;width:100%;height:100%}
+.heroart .cap{position:absolute;left:18px;bottom:14px;right:18px;font-size:13px;color:#cfe3e1}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:clamp(36px,5vw,60px);padding-bottom:clamp(36px,5vw,60px)}
+.stats div{padding:20px;border-radius:18px;background:#ffffff14;border:1px solid #ffffff22}.stats b{display:block;font-size:clamp(30px,4vw,42px);font-weight:600;line-height:1}
+.stats div:nth-child(1) b{color:var(--sun)}.stats div:nth-child(2) b{color:#7cf2c3}.stats div:nth-child(3) b{color:#ffa69b}.stats div:nth-child(4) b{color:#9cc3ff}
+.stats span{display:block;color:#d7ebe9;font-size:15px;margin-top:8px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header id="home"><div class="wrap">
+  <div class="hero">
+    <div>
+      <div class="avail"><i></i>Open to AI Engineer roles</div>
+      <h1>Ajith Raju</h1>
+      <p class="role">Agentic AI Engineer, AI &amp; LLM Systems</p>
+      <p class="sub">I build agentic AI and LLM systems that run in production, for regulated finance and healthcare teams.</p>
+      <div class="cta">
+        <a class="btn sun" href="#playground">Try the AI Playground</a>
+        <button class="btn" type="button" data-open-chat>Ask my AI assistant</button>
+        <a class="btn" href="https://www.linkedin.com/in/rajus75/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>LinkedIn</a><a class="btn" href="https://github.com/Ajith-Suraparaju" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>GitHub</a>
+        <a class="btn" href="mailto:ajith1997raju@gmail.com">Email me</a>
+      </div>
+    </div>
+    <div class="heroart"><canvas id="heroCloud" aria-label="Rotating 3D view of product embeddings with a question linked to its nearest matches"></canvas><div class="cap">How retrieval works: a question lands in vector space next to its closest matches.</div></div>
+  </div>
+  <div class="stats">
+    <div><b>6+ yrs</b><span>building ML, data and AI systems</span></div>
+    <div><b>12</b><span>analyst workflows automated, ~4 hours down to under 20 minutes</span></div>
+    <div><b>91%</b><span>answer groundedness, up from 72%</span></div>
+    <div><b>400+</b><span>internal users served by AI agents</span></div>
+  </div>
+</div></header>
+
+<style>
+#about{background:linear-gradient(160deg,light-dark(#fff3e8,#231a15) 0%,light-dark(#ffe8ee,#251820) 100%)}
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
+.story p{font-size:17px;max-width:62ch}
+.facts{background:var(--card);border-radius:18px;border:1px solid var(--line);margin:0;overflow:hidden}.facts div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}.facts div:last-child{border:0}.facts dt{color:var(--mute)}.facts dd{margin:0;font-weight:600}
+.does{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:48px 0 56px}
+.does div{background:var(--card);padding:24px;border-radius:18px;border-top:5px solid var(--c)}.does p{color:var(--mute);margin:8px 0 0}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sk{background:var(--card);border-radius:18px;padding:20px;border:1px solid var(--line)}
+.sk h3{font-size:17px;display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--c);color:#fff;flex:none}.ico svg{width:22px;height:22px}
+.sk .tag svg{width:14px;height:14px;color:var(--c)}
+@media(max-width:980px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.about,.skills,.does{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="about"><div class="wrap">
+  <h2>About me</h2>
+  <p class="lead">AI Engineer building agentic AI systems that teams can trust.</p>
+  <div class="about">
+    <div class="story">
+      <p>I'm an AI Engineer with 6+ years of experience building production ML and data systems.</p>
+      <p>I started as a Software Engineer at Medtronic, building real-time pipelines for healthcare data. At Barclays I moved into machine learning, building fraud-detection models and the platform that ran 25+ production models. Since 2024 at Cognizant, I've focused on LLMs and agentic AI, building multi-agent systems that cut analyst work from hours to minutes for a financial-services client.</p>
+      <p>Working with financial and healthcare data taught me that AI has to be accurate, secure and explainable, not just impressive. That's the kind of AI I build. I'm also starting a PhD in Artificial Intelligence.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Location</dt><dd>Parsippany, NJ (Eastern Time)</dd></div>
+      <div><dt>Current role</dt><dd>Agentic AI Engineer, Cognizant</dd></div>
+      <div><dt>Experience</dt><dd>6+ years; 2.5 in LLMs and agentic AI</dd></div>
+      <div><dt>Availability</dt><dd>Can start within 1–2 weeks</dd></div>
+    </dl>
+  </div>
+  <div class="does">
+    <div style="--c:var(--coral)"><h3>Agentic AI systems</h3><p>Multi-agent workflows with LangGraph, tool calling, MCP servers and human approval for high-risk actions.</p></div>
+    <div style="--c:var(--sky)"><h3>RAG and retrieval</h3><p>Hybrid search, re-ranking, GraphRAG on Neo4j and multimodal search over scanned PDFs, measured with recall and groundedness.</p></div>
+    <div style="--c:var(--mint)"><h3>LLMOps and fine-tuning</h3><p>QLoRA fine-tuning of open models, evaluation gates in CI, tracing, guardrails, and cost and latency tuning.</p></div>
+  </div>
+  <h3 style="font-size:26px;margin-bottom:20px">Skills</h3>
+  <div class="skills" id="skills"></div>
+</div></section>
+
+<style>
+#experience{background:linear-gradient(160deg,light-dark(#e8f3ff,#0f1b28) 0%,light-dark(#e6faf2,#0f2420) 100%)}
+.journey{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:40px}
+.journey div{padding:18px 20px;border-radius:18px;background:var(--card);border:1px solid var(--line)}.journey div:last-child{background:linear-gradient(135deg,var(--teal),#1d4e89);color:#fff;border:0}
+.journey b{display:block;font-size:19px}.journey span{font-size:14px;opacity:.8}
+.job{background:var(--card);border-radius:22px;padding:clamp(20px,3vw,32px);margin-bottom:18px;display:grid;grid-template-columns:15em minmax(0,1fr);gap:28px;border-left:6px solid var(--c)}
+.job .when{color:var(--mute);font-size:15px}.job .when b{display:block;color:var(--ink);font-size:19px;margin-bottom:4px}.job .when em{display:block;font-style:normal;font-weight:600;color:var(--c);margin-top:8px}
+.job h4{margin:16px 0 6px;font-size:14px;font-weight:700;color:var(--c)}.job p{max-width:72ch}
+.edu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}.edu div{background:var(--card);border-radius:18px;padding:18px;border-top:5px solid var(--c)}.edu h3{font-size:17px}.edu p{color:var(--mute);margin:6px 0 0;font-size:15px}
+@media(max-width:980px){.edu{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.job{grid-template-columns:minmax(0,1fr);gap:8px}.journey,.edu{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="experience"><div class="wrap">
+  <h2>Experience and education</h2>
+  <p class="lead">Six years growing from software engineering to machine learning to agentic AI, in finance and healthcare.</p>
+  <div class="journey">
+    <div><b>Software Engineer</b><span>Medtronic · 2020–2022</span></div>
+    <div><b>ML Engineer</b><span>Barclays · 2023–2024</span></div>
+    <div><b>Agentic AI Engineer</b><span>Cognizant · 2024–present</span></div>
+  </div>
+  <div id="jobs"></div>
+  <h3 style="font-size:26px;margin:56px 0 0">Education and certification</h3>
+  <div class="edu">
+    <div style="--c:var(--coral)"><h3>PhD, Artificial Intelligence</h3><p>University of the Cumberlands, KY<br>Aug 2026 – expected Dec 2029 (in progress)</p></div>
+    <div style="--c:var(--sky)"><h3>MS, Information Systems</h3><p>Indiana Wesleyan University, IN<br>Oct 2022 – Apr 2024</p></div>
+    <div style="--c:var(--mint)"><h3>BTech, Computer Science</h3><p>Sri Venkateswara University, India<br>Aug 2016 – May 2020</p></div>
+    <div style="--c:var(--sun)"><h3>OCI Generative AI Professional</h3><p>Oracle Cloud Infrastructure<br>Oct 2025</p></div>
+  </div>
+</div></section>
+
+<style>
+#playground{background:linear-gradient(150deg,#141833 0%,#1b2a5a 55%,#0f4c5c 100%);color:#eef1ff;--mute:#b6bfdc;--line:#ffffff26}
+#playground .lead{color:#c7cfec}
+.launchbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:18px 22px;border-radius:18px;background:linear-gradient(90deg,#ff6b5a33,#3a86ff33);border:1px solid #ffffff2e;margin-bottom:28px}
+.launchbar b{font-size:18px}.launchbar span{display:block;color:#c7cfec;font-size:14px}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:28px;padding-bottom:4px}
+.tabs button{flex:none;min-height:46px;padding:0 18px;border:1px solid #ffffff33;border-radius:999px;background:#ffffff10;color:#dfe4f7;font-weight:600;font-size:15px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--sun);border-color:var(--sun);color:#14171c}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,48px)}
+.demo h3{font-size:28px;font-weight:600;margin-bottom:10px}
+.demo .q{display:block;width:100%;text-align:left;min-height:44px;padding:10px 14px;margin-bottom:8px;background:#ffffff12;border:1px solid #ffffff26;color:inherit;cursor:pointer;border-radius:12px}.demo button.q:hover,.demo .q.on{border-color:var(--sun);background:#ffc93c22}
+#playground .tag{background:#ffffff14;border-color:#ffffff2e;color:#eef1ff}
+.steps{display:grid;gap:8px}.steps div{background:#ffffff10;border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:2em 8em minmax(0,1fr);gap:10px;align-items:start}.steps i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px;background:var(--c);color:#14171c}.steps dt{font-weight:600}.steps dd{margin:0;color:#b6bfdc}
+.panel{background:light-dark(#ffffff,#1b1f25);color:var(--ink);border-radius:18px;padding:18px;--mute:light-dark(#525866,#aab1bd);--line:light-dark(#d9dde3,#2c313a)}
+.sql{background:#0e1124;color:#eef1ff;padding:14px;border-radius:12px;font:14px/1.5 ui-monospace,Menlo,monospace;margin:0 0 14px;white-space:pre-wrap}.sql .k{color:#ffc93c}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.bars{margin-top:16px;display:grid;gap:6px}.bars div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px;align-items:center;font-size:14px}.bars i{display:block;height:18px;border-radius:0 6px 6px 0;background:linear-gradient(90deg,var(--sky),var(--mint))}.bars div:first-child i{background:linear-gradient(90deg,var(--coral),var(--sun))}
+.vec{position:relative;aspect-ratio:1.25;width:100%;touch-action:none;cursor:grab;border-radius:20px;background:radial-gradient(circle at 40% 30%,#ffffff1c,#ffffff06 65%);border:1px solid #ffffff22;color:#eef1ff}.vec canvas{position:absolute;inset:0;width:100%;height:100%}
+.vecctl{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.vecctl input{flex:1 1 220px;min-height:46px;padding:0 14px;border:1px solid #ffffff33;border-radius:999px;background:#ffffff12;color:#fff}
+.pchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.pchips button{min-height:36px;padding:6px 12px;border-radius:999px;background:#ffffff12;border:1px solid #ffffff2e;color:#eef1ff;cursor:pointer;font-size:14px}
+.range{display:flex;align-items:center;gap:10px;font-size:15px;margin-bottom:12px}.range input{width:160px;accent-color:#ffc93c}
+.hits{margin:0;padding:0;list-style:none}.hits li{display:grid;grid-template-columns:minmax(0,1fr) 4em;gap:8px;padding:9px 0;border-bottom:1px solid #ffffff22}.hits span{color:#b6bfdc;font-size:14px}.hits em{font-style:normal;text-align:right;font-weight:700;color:var(--sun);font-variant-numeric:tabular-nums}
+.bq p{font-weight:600;margin:2px 0 12px}.ba{background:light-dark(#fff8dc,#2a2614);border-left:4px solid var(--sun);border-radius:10px;padding:12px 14px}.ba p{margin:2px 0 0}
+.srcs{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}.srcs li{position:relative;display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:8px;background:light-dark(#f1f4f8,#252a32);overflow:hidden;font-size:14px}.srcs li span,.srcs li em{position:relative;z-index:1}.srcs em{font-style:normal;font-weight:700}.srcs i{position:absolute;left:0;top:0;bottom:0;background:light-dark(#3a86ff26,#3a86ff40)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px;font-size:14px}.flow span{padding:5px 10px;border-radius:999px;background:linear-gradient(90deg,#3a86ff22,#3ddc9722);border:1px solid var(--line)}.flow b{color:var(--mute)}
+.proj{border-radius:20px;padding:clamp(18px,3vw,28px);background:#ffffff0f;border:1px solid #ffffff26;margin-bottom:28px}.proj h3{font-size:clamp(22px,3vw,28px);margin-top:6px}.pg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:16px}.pg h4{margin:0 0 6px;color:var(--sun);font-size:15px}.pg p{color:#dfe4f7;margin:0}
+@media(max-width:820px){.pg{grid-template-columns:minmax(0,1fr)}}
+.launch{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media(max-width:900px){.demo{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="playground"><div class="wrap">
+  <h2>AI Playground</h2>
+  <p class="lead">Don't just read about my work. Try it: chat with AI agents I built, turn questions into SQL, and see how the AI finds answers in 3D.</p>
+  <div class="launchbar"><div><b>Open the full AI Playground app</b><span>Live chatbots, text-to-SQL and the 3D vector view, built with Streamlit.</span></div><a class="btn sun" href="http://127.0.0.1:8501/" target="_blank" rel="noopener">Launch the app ↗</a></div>
+  <div class="proj">
+    <div><span class="note">Featured project · Forward Deployed Engineering</span><h3>AI Playground: no-code analytics and dashboarding</h3></div>
+    <div class="pg"><div><h4>What I did</h4><p>I embedded with business owners and client analytics teams, ran discovery sessions to map their reporting pain points, and turned them into the scope and roadmap. Then I designed and built the platform end to end: a LangGraph agent that turns plain-English questions into validated SQL on Snowflake, grounded in a business glossary so results use the client's own metric definitions, plus automatic chart selection and conversational dashboards.</p></div>
+    <div><h4>Impact</h4><p>Non-technical users now get analytics, charts and dashboards without writing code, replacing ad-hoc report requests to the data team. Shipping in small steps with demos and feedback kept users involved, while row-level access control, query guardrails and LangSmith tracing kept answers accurate, secure and auditable.</p></div></div>
+  </div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="demoArea"></div>
+</div></section>
+
+<style>
+#contact{background:linear-gradient(160deg,light-dark(#fff8dc,#24200f) 0%,light-dark(#e3fbf0,#0f241c) 100%)}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px)}
+.mail{font-size:clamp(22px,3.4vw,34px);font-weight:600;word-break:break-all;margin:6px 0 16px;display:block;text-decoration:none;background:linear-gradient(90deg,var(--coral),#e8590c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cardf{background:var(--card);border-radius:22px;padding:clamp(20px,3vw,30px);border:1px solid var(--line)}
+form.cf{display:grid;gap:12px}form.cf label{display:grid;gap:4px;font-weight:600;font-size:15px}
+form.cf input,form.cf textarea,form.cf select{min-height:46px;padding:10px 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px}
+#sent{display:none;margin-top:14px;background:light-dark(#e3fbf0,#13291f);padding:16px;border-radius:14px}
+footer{background:#0d1226;color:#dfe4f7;padding:28px 0}footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}footer a{color:inherit}
+@media(max-width:820px){.contact{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="contact"><div class="wrap">
+  <h2>Let's connect</h2>
+  <p class="lead">Open to AI Engineer roles in agentic AI and LLM systems. Email is the fastest way to reach me.</p>
+  <div class="contact">
+    <div>
+      <div class="note">Email</div>
+      <a class="mail" href="mailto:ajith1997raju@gmail.com">ajith1997raju@gmail.com</a>
+      <div class="cta" style="margin-top:0"><button class="btn ink" id="copyMail" type="button">Copy email address</button><a class="btn" href="https://www.linkedin.com/in/rajus75/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>LinkedIn</a><a class="btn" href="https://github.com/Ajith-Suraparaju" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>GitHub</a><button class="btn" type="button" data-open-chat>Ask my AI assistant</button></div>
+    </div>
+    <div class="cardf">
+      <form class="cf" id="cf">
+        <label>Name<input id="fName" required autocomplete="name"></label>
+        <label>Your email<input id="fMail" type="email" required autocomplete="email"></label>
+        <label>Company<input id="fCo" autocomplete="organization"></label>
+        <label>Reason<select id="fWhy"><option>Job opportunity</option><option>Freelance or consulting</option><option>Collaboration</option><option>Other</option></select></label>
+        <label>Message<textarea id="fMsg" rows="5" required></textarea></label>
+        <input type="checkbox" id="fBot" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+        <button class="btn fill" type="submit" id="fBtn">Send message</button>
+        <p class="note" id="fErr" role="alert" style="margin:0"></p>
+      </form>
+      <div id="done" role="status" style="display:none;background:light-dark(#e3fbf0,#13291f);padding:18px;border-radius:14px"><p style="margin:0"><b>Thanks, your message was sent.</b> I'll reply to your email within 24 hours.</p></div>
+      <div id="sent" role="status">
+        <p><b>Your message couldn't be sent from this page.</b> You can send it from your email app instead, addressed to ajith1997raju@gmail.com.</p>
+        <div class="cta" style="margin-top:8px"><a class="btn ink" id="mailLink" href="mailto:ajith1997raju@gmail.com">Open in email app</a><button class="btn" id="copyMsg" type="button">Copy message</button></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Ajith Raju · Agentic AI Engineer</span><span style="display:flex;gap:20px;flex-wrap:wrap"><a href="https://www.linkedin.com/in/rajus75/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Ajith-Suraparaju" target="_blank" rel="noopener">GitHub</a><a href="mailto:ajith1997raju@gmail.com">ajith1997raju@gmail.com</a></span></div></footer>
+
+<style>
+.fab{position:fixed;right:20px;bottom:20px;z-index:40;width:62px;height:62px;border-radius:50%;border:0;cursor:pointer;background:linear-gradient(135deg,var(--coral),#e8590c);color:#fff;box-shadow:0 10px 30px #0004;display:grid;place-items:center}
+.fab svg{width:28px;height:28px}.fab b{position:absolute;top:-2px;right:-2px;width:16px;height:16px;border-radius:50%;background:var(--mint);border:3px solid var(--bg)}
+.chatw{position:fixed;right:20px;bottom:94px;z-index:41;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100dvh - 130px));background:var(--card);color:var(--ink);border-radius:22px;box-shadow:0 20px 60px #0005;display:none;flex-direction:column;overflow:hidden;border:1px solid var(--line)}
+.chatw.open{display:flex}
+.chead{background:linear-gradient(135deg,var(--teal),#1d4e89);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.chead i{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--coral),var(--sun));display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px;flex:none}
+.chead div{flex:1}.chead b{display:block}.chead span{font-size:13px;color:#cfe3e1}
+.chead button{width:44px;height:44px;border:0;background:#ffffff1f;color:#fff;border-radius:50%;cursor:pointer;font-size:22px;line-height:1}
+.log{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:14px}
+.msg{padding:10px 13px;max-width:88%;white-space:pre-wrap;border-radius:16px;font-size:15px}.msg.bot{background:light-dark(#f1f4f8,#252a32);align-self:flex-start;border-bottom-left-radius:4px}.msg.me{background:var(--sky);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:0 14px 10px}.chips button{flex:none;min-height:36px;padding:6px 12px;background:none;border:1px solid var(--line);color:var(--ink);cursor:pointer;font-size:13px;border-radius:999px}.chips button:hover{border-color:var(--coral)}
+.ask{display:flex;gap:8px;padding:10px 14px 14px;border-top:1px solid var(--line)}.ask input{flex:1;min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px}.ask button{min-height:44px;padding:0 16px}
+.chatw .note{padding:0 14px 8px;margin:0}
+</style>
+<button class="fab" id="fab" type="button" aria-label="Ask my AI assistant" aria-expanded="false" aria-controls="chatw" data-open-chat><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg><b></b></button>
+<div class="chatw" id="chatw" role="dialog" aria-label="Ask my AI assistant">
+  <div class="chead"><i>AR</i><div><b>Ajith's AI assistant</b><span>Answers from my profile</span></div><button type="button" id="closeChat" aria-label="Close chat">×</button></div>
+  <div class="log" id="log" aria-live="polite"></div>
+  <div class="chips" id="chips"></div>
+  <p class="note">For anything not in my profile, the assistant will point you to my email.</p>
+  <form class="ask" id="askForm"><input id="askIn" placeholder="Ask about my experience, skills…" aria-label="Your question" autocomplete="off"><button class="btn fill" type="submit">Ask</button></form>
+</div>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const APP='http://127.0.0.1:8501/';
+const svg=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+
+/* ---------- Skills with icons ---------- */
+const IC={
+ agent:'<rect x="5" y="7" width="14" height="11" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 15.5h6"/>',
+ search:'<circle cx="10.5" cy="10.5" r="6"/><path d="m20 20-5-5"/>',
+ brain:'<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V5a3 3 0 0 0-3-1zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/>',
+ gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',
+ code:'<path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/>',
+ cloud:'<path d="M7 18h10a4 4 0 0 0 .6-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18z"/>',
+ dot:'<circle cx="12" cy="12" r="4" fill="currentColor"/>'};
+const SK=[
+ ['Agentic AI & LLMs','agent','var(--coral)',['LangGraph','LangChain','MCP','Tool / function calling','Agentic RAG','Prompt engineering','OpenAI','Anthropic']],
+ ['Retrieval','search','var(--sky)',['Embeddings','Semantic & hybrid search','Late chunking','Re-ranking','GraphRAG (Neo4j)','ColPali','pgvector','Snowflake Cortex']],
+ ['ML & fine-tuning','brain','#9b5de5',['PyTorch','Hugging Face','LoRA / QLoRA','TensorFlow','Scikit-learn','XGBoost']],
+ ['LLMOps & MLOps','gear','var(--mint)',['LangSmith','LLM evaluation','MLflow','Docker','Kubernetes','GitHub Actions','Terraform']],
+ ['Backend','code','#e8590c',['Python','FastAPI','Pydantic','asyncio','PyTest','SQL','Java','REST APIs']],
+ ['Cloud & data','cloud','var(--teal)',['AWS Services','GCP Services','Databricks','Snowflake','Spark','Airflow','Kafka','dbt']]];
+$('skills').innerHTML=SK.map(([h,i,c,t])=>`<div class="sk" style="--c:${c}"><h3><span class="ico">${svg(IC[i])}</span>${h}</h3>${t.map(x=>`<span class="tag">${svg(IC.dot)}${esc(x)}</span>`).join('')}</div>`).join('');
+
+/* ---------- Experience ---------- */
+const JOBS=[
+ {t:'Agentic AI Engineer',co:'Cognizant',d:'June 2024 – present',loc:'Newark, NJ · Financial-services client',proj:'Enterprise Agentic AI & RAG Platform',c:'var(--coral)',
+  did:'I lead the design of an enterprise agentic AI and RAG platform for a financial-services client on AWS and Snowflake. I built LangGraph multi-agent workflows that route analyst requests to retrieval, SQL and action agents, with human approval before any high-risk step. I rebuilt the retrieval layer with hybrid search, re-ranking, GraphRAG and multimodal search for scanned PDFs, built 6 secure MCP servers that give agents controlled access to company data, and fine-tuned Llama 3.1 8B for financial document extraction.',
+  impact:'For the analyst team, 12 workflows that took about 4 hours now finish in under 20 minutes, and answers they can trust rose from 72% to 91% grounded in sources. For the organization, the platform serves 400+ internal users, LLM spend is down about 35%, the fine-tuned model costs about 65% less to run than a hosted API, and tracing with automated evaluation halved the time to fix production issues.',
+  tech:['LangGraph','MCP','pgvector','Neo4j','ColPali','Llama 3.1','QLoRA','FastAPI','LangSmith','AWS','Snowflake']},
+ {t:'ML Engineer',co:'Barclays',d:'May 2023 – Feb 2024',loc:'Whippany, NJ',proj:'Enterprise ML Platform on Databricks',c:'var(--sky)',
+  did:'I built the bank\'s enterprise ML platform on Databricks, automating feature engineering, training and batch scoring, and trained XGBoost and PyTorch models for transaction fraud detection. I deployed low-latency inference APIs on Kubernetes with safe canary rollouts, built streaming feature pipelines with Kafka and Spark, and ran MLflow tracking and drift monitoring for 25+ production models.',
+  impact:'The data science team shipped models 40% faster with far less manual work. For the bank, fraud detection improved from 0.87 to 0.92 AUC with about 22% fewer false positives, so fewer genuine customers were blocked and investigators spent less time on false alarms, while access control and approval workflows kept every model compliant.',
+  tech:['Databricks','PySpark','Delta Lake','XGBoost','PyTorch','MLflow','Kubernetes','Kafka','Terraform']},
+ {t:'Software Engineer',co:'Medtronic',d:'June 2020 – Aug 2022',loc:'Bengaluru, India',proj:'Healthcare data platform',c:'var(--mint)',
+  did:'I built the data backbone for healthcare analytics: a real-time Kafka and PySpark pipeline for patient-monitoring and vendor feeds, reusable AWS Glue and EMR frameworks that loaded SQL Server, Oracle, DB2 and API data into Redshift and Snowflake, and continuous Snowflake ingestion with Snowpipe, streams and tasks.',
+  impact:'The reusable frameworks let the team add new data sources quickly without custom code each time, and analysts got near-real-time data instead of waiting on batch loads. For the company, storage lifecycle policies for medical imaging and claims archives saved about $50K a year.',
+  tech:['Kafka','PySpark','AWS Glue','EMR','Redshift','Snowflake','S3']}];
+$('jobs').innerHTML=JOBS.map(j=>`<article class="job" style="--c:${j.c}"><div class="when"><b>${j.co}</b>${j.d}<br>${j.loc}<em>${j.proj}</em></div><div><h3>${j.t}</h3><h4>What I did</h4><p>${j.did}</p><h4>Impact on the team and organization</h4><p>${j.impact}</p><div style="margin-top:14px">${j.tech.map(x=>`<span class="tag">${x}</span>`).join('')}</div></div></article>`).join('');
+
+/* ---------- 3D vector cloud ---------- */
+let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const CATS=[
+ {n:'Running shoes',c:[-1.25,.55,.35],col:'#4dabf7',kw:['shoe','shoes','running','run','sneaker','sneakers','trail','marathon','jog'],items:['Trail runner GTX','Road racer 3','Marathon cushion pro','Lightweight trainer','Kids running shoe','Stability runner','Carbon plate racer','Budget daily trainer']},
+ {n:'Laptops',c:[1.15,.75,-.25],col:'#ffd43b',kw:['laptop','laptops','notebook','computer','pc','ultrabook','coding'],items:['14-inch ultrabook','Gaming laptop 16','Student laptop','2-in-1 convertible','Creator laptop OLED','Business notebook','Chromebook 13','Workstation laptop']},
+ {n:'Headphones',c:[.95,-.65,.75],col:'#ff8787',kw:['headphone','headphones','earbuds','audio','wireless','noise','music','bluetooth'],items:['Noise-cancelling over-ear','Wireless earbuds','Sports earbuds','Studio monitor headphones','Kids headphones','Open-ear buds','Gaming headset','Budget wireless buds']},
+ {n:'Kitchen',c:[-.9,-.8,-.55],col:'#69db7c',kw:['coffee','kitchen','espresso','blender','cook','cooking','kettle','pan'],items:['Espresso machine','Pour-over kettle','High-speed blender','Air fryer','Cast-iron pan','Coffee grinder','Rice cooker','Knife set']},
+ {n:'Skincare',c:[-.1,.05,-1.25],col:'#f783ac',kw:['skin','skincare','cream','serum','sunscreen','moisturizer','face','beauty'],items:['Daily SPF 50','Hydrating serum','Night cream','Gentle cleanser','Vitamin C serum','Lip balm set','Oil-free moisturizer','Eye cream']},
+ {n:'Fitness',c:[-.2,1.15,1.05],col:'#ffa94d',kw:['fitness','gym','yoga','workout','dumbbell','dumbbells','mat','exercise','weights'],items:['Yoga mat','Adjustable dumbbells','Resistance bands','Foam roller','Jump rope','Kettlebell 12 kg','Pull-up bar','Fitness tracker']}];
+const PTS=[];CATS.forEach((c,i)=>c.items.forEach(n=>PTS.push({name:n,cat:i,p:c.c.map(v=>v+(rnd()-.5)*.75)})));
+function embed(q){
+  const w=q.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+  const sc=CATS.map(c=>w.filter(x=>c.kw.includes(x)).length*2);
+  PTS.forEach(pt=>{const nw=pt.name.toLowerCase().split(/[^a-z0-9]+/);if(w.some(x=>x.length>2&&nw.includes(x)))sc[pt.cat]+=1});
+  const s=sc.reduce((a,b)=>a+b,0);if(!s)return {p:[0,0,0],sc};
+  const p=[0,0,0];sc.forEach((v,i)=>{for(let k=0;k<3;k++)p[k]+=CATS[i].c[k]*v/s});return {p,sc};
+}
+const nearest=(qp,k)=>PTS.map(pt=>{const d=Math.hypot(pt.p[0]-qp[0],pt.p[1]-qp[1],pt.p[2]-qp[2]);return {pt,d,sim:Math.max(0,1-d/2.6)}}).sort((a,b)=>a.d-b.d).slice(0,k);
+function cloud(cv,o){
+  const ctx=cv.getContext('2d');let W=0,H=0,a=.6,b=.35,q=null,hits=[],drag=null;
+  const size=()=>{const r=cv.getBoundingClientRect(),dpr=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);draw()};
+  const ro=new ResizeObserver(size);ro.observe(cv);
+  function proj(p){const ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);const x1=p[0]*ca+p[2]*sa,z1=-p[0]*sa+p[2]*ca,y1=p[1]*cb-z1*sb,z2=p[1]*sb+z1*cb;const f=4/(4+z2),S=Math.min(W,H)*.3;return [W/2+x1*f*S,H/2-y1*f*S*.95,f,z2]}
+  function draw(){
+    if(!W)return;ctx.clearRect(0,0,W,H);const col=getComputedStyle(cv).color;
+    ctx.globalAlpha=.22;ctx.strokeStyle=col;ctx.lineWidth=1;[[1.7,0,0],[0,1.7,0],[0,0,1.7]].forEach(e=>{const s=proj(e.map(v=>-v)),t=proj(e);ctx.beginPath();ctx.moveTo(s[0],s[1]);ctx.lineTo(t[0],t[1]);ctx.stroke()});ctx.globalAlpha=1;
+    const pr=PTS.map(pt=>({pt,s:proj(pt.p)})).sort((x,y)=>y.s[3]-x.s[3]);const hs=new Set(hits.map(h=>h.pt));
+    if(q){const qs=proj(q);ctx.strokeStyle='#ffc93c';ctx.lineWidth=1.6;hits.forEach(h=>{const s=proj(h.pt.p);ctx.beginPath();ctx.moveTo(qs[0],qs[1]);ctx.lineTo(s[0],s[1]);ctx.stroke()})}
+    pr.forEach(({pt,s})=>{ctx.globalAlpha=q&&!hs.has(pt)?.4:1;ctx.fillStyle=CATS[pt.cat].col;ctx.beginPath();ctx.arc(s[0],s[1],(hs.has(pt)?6.5:4.2)*s[2],0,7);ctx.fill()});
+    ctx.globalAlpha=1;ctx.fillStyle=col;ctx.font='600 13px "Hanken Grotesk",sans-serif';
+    if(o.labels)CATS.forEach(c=>{const s=proj(c.c);ctx.fillStyle=c.col;ctx.fillText(c.n,s[0]+10,s[1]-12)});
+    ctx.fillStyle=col;if(o.hitLabels){ctx.font='500 12px "Hanken Grotesk",sans-serif';hits.forEach(h=>{const s=proj(h.pt.p);ctx.fillText(h.pt.name,s[0]+8,s[1]+4)})}
+    if(q){const qs=proj(q);ctx.fillStyle='#ffc93c';ctx.strokeStyle='#fff';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(qs[0],qs[1],9,0,7);ctx.fill();ctx.stroke();ctx.fillStyle=col;ctx.font='700 13px "Hanken Grotesk",sans-serif';ctx.fillText(o.qLabel||'Your question',qs[0]+13,qs[1]-10)}
+  }
+  function set(qp,k){q=qp;hits=qp?nearest(qp,k):[];draw();return hits}
+  if(o.drag){cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY,a,b];cv.setPointerCapture(e.pointerId)});cv.addEventListener('pointermove',e=>{if(!drag)return;a=drag[2]+(e.clientX-drag[0])*.01;b=Math.max(-1.3,Math.min(1.3,drag[3]+(e.clientY-drag[1])*.01));draw()});cv.addEventListener('pointerup',()=>drag=null)}
+  if(o.spin&&!reduce){const tick=()=>{a+=.0035;draw();requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+  return {set};
+}
+cloud($('heroCloud'),{spin:true,labels:true,qLabel:'"Running shoes under $100"'}).set(embed('running shoes under $100').p,4);
+
+/* ---------- Playground ---------- */
+const launch=`<div class="launch"><a class="btn sun" href="${APP}" target="_blank" rel="noopener">Open the live demo ↗</a><a class="btn" style="color:#eef1ff" href="https://github.com/Ajith-Suraparaju" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>View code on GitHub</a></div>`;
+const BOTS={
+ ecom:{name:'E-commerce shopping assistant',one:'Find products by describing what you want.',data:'E-commerce product catalog with prices and reviews.',tech:['LangGraph agent','Hybrid search','Re-ranking','Vector database','LLM'],qs:[
+  {q:'Show me running shoes under $100',a:'Here are 3 picks under $100: Lightweight trainer ($89, 4.6★), Road racer 3 ($98, 4.5★) and Budget daily trainer ($64, 4.4★). The Lightweight trainer has the best reviews for daily runs.',src:[['Lightweight trainer',.91],['Budget daily trainer',.88],['Road racer 3',.85]],steps:['Vector search','Price filter < $100','Re-rank by reviews','Answer'],ms:640},
+  {q:'Which laptop has the best reviews?',a:'The Creator laptop OLED has the best reviews: 4.8★ from 1,240 ratings, praised for its screen and battery life. Runner-up is the 14-inch ultrabook at 4.7★.',src:[['Creator laptop OLED',.89],['14-inch ultrabook',.86],['Business notebook',.81]],steps:['Vector search','Sort by rating','Answer'],ms:580},
+  {q:'Compare the top 2 wireless headphones',a:'Noise-cancelling over-ear: $249, 30-hour battery, best noise cancelling. Wireless earbuds: $129, 8-hour battery, smaller and lighter. Choose over-ear for travel, earbuds for the gym and commute.',src:[['Noise-cancelling over-ear',.93],['Wireless earbuds',.90]],steps:['Vector search','Compare specs tool','Answer'],ms:710}]},
+ fin:{name:'Financial document assistant',one:'Ask questions about financial documents and get answers with sources.',data:'Public or synthetic financial documents.',tech:['Agentic RAG with self-checking','GraphRAG','Source citations'],warn:'Demo only. Not financial advice.',qs:[
+  {q:'Summarize this policy in 3 points',a:'1) Payments are due 30 days after the statement date. 2) Late payments add a 1.5% monthly fee. 3) Accounts 90 days overdue go to collections.',src:[['Payment policy §2.1 Due dates',.93],['Payment policy §4.3 Late fees',.89],['Payment policy §6.1 Collections',.84]],steps:['Retrieve sections','Self-check vs sources','Summarize'],ms:820},
+  {q:'Which clauses mention late-payment penalties?',a:'Two clauses: §4.3 sets a 1.5% monthly late fee, and §6.1 allows collections once an account is 90 days overdue.',src:[['Payment policy §4.3 Late fees',.95],['Payment policy §6.1 Collections',.87]],steps:['GraphRAG clause search','Self-check vs sources','Answer'],ms:760},
+  {q:'What was total revenue last quarter?',a:'Total revenue last quarter was $4.2M, up 8% from the quarter before, according to the Q3 report.',src:[['Q3 report p.4, revenue table',.92],['Q2 report p.4, revenue table',.78]],steps:['SQL agent','Source check','Answer'],ms:690}]},
+ health:{name:'Healthcare data assistant',one:'Explore healthcare information with privacy guardrails built in.',data:'Public or synthetic data only. No real patient data.',tech:['RAG','PII redaction','Prompt-injection filtering','Guardrails'],warn:'Demo only. Not medical advice.',qs:[
+  {q:'What does this lab result field mean?',a:'"HbA1c" shows average blood sugar over about 3 months. In this sample report it is 5.4%, which the report\'s reference range marks as normal.',src:[['Lab glossary: HbA1c',.94],['Sample lab report, line 12',.88]],steps:['Vector search','Answer with source'],ms:610},
+  {q:'Summarize this patient-monitoring report',a:'Over 24 hours, heart rate stayed between 62 and 88 bpm and oxygen saturation stayed above 95%. One brief alert at 3:10 AM was marked resolved.',src:[['Sample monitoring report, vitals',.91],['Sample monitoring report, alerts',.86]],steps:['Retrieve report','Summarize','Answer'],ms:740},
+  {q:'Enter a fake name and phone number to see redaction',a:'You typed: "I\'m John Smith, call me at 555-123-4567." The AI received: "I\'m [NAME], call me at [PHONE]." Personal details are removed before any question reaches the model.',src:[['PII redaction: 2 items removed (name, phone)',null],['Prompt-injection check: passed',null]],steps:['PII redaction','Injection filter','Answer'],ms:420}]}};
+const TABS=[['vec','3D vector view'],['ecom','E-commerce'],['fin','Financial'],['health','Healthcare'],['sql','Text-to-SQL']];
+$('tabs').innerHTML=TABS.map(([k,n],i)=>`<button role="tab" id="t-${k}" aria-selected="${i==0}" data-k="${k}">${n}</button>`).join('');
+const PIPE=[['Question','What the visitor types','#ffc93c'],['Embedding','The text becomes a vector of numbers','#ff8787'],['Vector search','Nearest products or passages, with scores','#4dabf7'],['Agent','LangGraph decides which tools to call','#b197fc'],['Guardrails','PII redaction and injection checks','#69db7c'],['Answer','The LLM replies with its sources','#ffa94d']];
+const steps=()=>`<dl class="steps">${PIPE.map(([a,b,c],i)=>`<div style="--c:${c}"><i>${i+1}</i><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
+const SQLQ=[
+ {q:'Top 5 product categories by revenue',sql:'SELECT p.category, SUM(o.amount) AS revenue\nFROM orders o\nJOIN products p ON p.product_id = o.product_id\nGROUP BY p.category\nORDER BY revenue DESC\nLIMIT 5;',cols:['category','revenue'],rows:[['Laptops',184200],['Headphones',96400],['Running shoes',71850],['Kitchen',52300],['Fitness',38900]]},
+ {q:'Monthly sales this year',sql:'SELECT DATE_TRUNC(\'month\', order_date) AS month,\n       SUM(amount) AS sales\nFROM orders\nWHERE order_date >= DATE_TRUNC(\'year\', CURRENT_DATE)\nGROUP BY 1\nORDER BY 1;',cols:['month','sales'],rows:[['Jan',31200],['Feb',28900],['Mar',35400],['Apr',37100],['May',40250],['Jun',43800]]},
+ {q:'Customers with more than 3 orders',sql:'SELECT c.name, COUNT(*) AS orders\nFROM orders o\nJOIN customers c ON c.customer_id = o.customer_id\nGROUP BY c.name\nHAVING COUNT(*) > 3\nORDER BY orders DESC;',cols:['customer','orders'],rows:[['M. Chen',9],['R. Patel',7],['L. Gomez',6],['S. Okafor',5],['J. Novak',4]]},
+ {q:'Average order value by category',sql:'SELECT p.category, ROUND(AVG(o.amount), 2) AS avg_order\nFROM orders o\nJOIN products p ON p.product_id = o.product_id\nGROUP BY p.category\nORDER BY avg_order DESC;',cols:['category','avg_order'],rows:[['Laptops',1129],['Headphones',182],['Kitchen',141],['Running shoes',118],['Fitness',64]]}];
+const hl=s=>esc(s).replace(/\b(SELECT|FROM|JOIN|ON|GROUP BY|ORDER BY|LIMIT|WHERE|HAVING|AS|DESC|SUM|COUNT|AVG|ROUND|DATE_TRUNC|CURRENT_DATE)\b/g,'<span class="k">$1</span>');
+const money=n=>n>=1000?'$'+n.toLocaleString('en-US'):String(n);
+function show(k){
+  TABS.forEach(([t])=>$('t-'+t).setAttribute('aria-selected',t==k));
+  const A=$('demoArea');
+  if(k=='vec'){
+    A.innerHTML=`<div class="demo"><div><h3>How the AI finds answers</h3><p>AI turns text into vectors of numbers. Similar meanings sit close together, so your question lands near the most relevant products, and those are sent to the LLM to write its reply.</p>
+      <div class="vecctl"><input id="vq" value="wireless noise cancelling headphones" aria-label="Search question"><button class="btn sun" id="vgo">Search</button></div>
+      <div class="pchips">${['running shoes for a marathon','espresso coffee machine','yoga mat and dumbbells','laptop for coding','sunscreen for face'].map(x=>`<button data-v="${x}">${x}</button>`).join('')}</div>
+      <div class="range"><label for="vk">Top-K results</label><input type="range" id="vk" min="1" max="8" value="4"><b id="vkv">4</b></div>
+      <ul class="hits" id="hits"></ul>
+      <p class="note" style="margin-top:12px">Sample catalog with simplified 3D positions. The live app uses real embeddings reduced to 3D.</p>${launch}</div>
+      <div><div class="vec"><canvas id="vcv" aria-label="3D vector space; drag to rotate"></canvas></div><p class="note" style="margin-top:8px">Drag to rotate. The yellow dot is your question; lines join it to the nearest matches.</p></div></div>`;
+    const vec=cloud($('vcv'),{drag:true,labels:true,hitLabels:true});
+    const run=()=>{const k=+$('vk').value;$('vkv').textContent=k;const e=embed($('vq').value);const h=vec.set(e.p,k);
+      $('hits').innerHTML=(e.sc.some(Boolean)?'':'<li><span>No close match in this sample catalog; showing the nearest items.</span><em></em></li>')+h.map(x=>`<li><div><b>${esc(x.pt.name)}</b><br><span>${CATS[x.pt.cat].n}</span></div><em>${x.sim.toFixed(2)}</em></li>`).join('')};
+    $('vgo').onclick=run;$('vq').onkeydown=e=>{if(e.key=='Enter')run()};$('vk').oninput=run;
+    A.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{$('vq').value=b.dataset.v;run()});
+    requestAnimationFrame(run);
+  } else if(k=='sql'){
+    A.innerHTML=`<div class="demo"><div><h3>Text-to-SQL</h3><p>Ask in plain English and see the SQL query, the result table and a chart.</p>
+      ${SQLQ.map((s,i)=>`<button class="q" data-i="${i}">${esc(s.q)}</button>`).join('')}
+      <p class="note" style="margin-top:12px">Preview with a sample orders database (orders, products, customers). Queries run read-only in the live app.</p>${launch}</div>
+      <div class="panel" id="sqlout"></div></div>`;
+    const pick=i=>{const s=SQLQ[i];A.querySelectorAll('.q').forEach((b,j)=>b.classList.toggle('on',j==i));const mx=Math.max(...s.rows.map(r=>r[1]));
+      $('sqlout').innerHTML=`<div class="note">Generated SQL</div><pre class="sql">${hl(s.sql)}</pre><table><thead><tr><th>${s.cols[0]}</th><th class="n">${s.cols[1]}</th></tr></thead><tbody>${s.rows.map(r=>`<tr><td>${esc(r[0])}</td><td class="n">${money(r[1])}</td></tr>`).join('')}</tbody></table>
+      <div class="bars">${s.rows.map(r=>`<div><span>${esc(r[0])}</span><i style="width:${r[1]/mx*100}%"></i></div>`).join('')}</div>`};
+    A.querySelectorAll('.q').forEach(b=>b.onclick=()=>pick(+b.dataset.i));pick(0);
+  } else {
+    const b=BOTS[k];
+    A.innerHTML=`<div class="demo"><div><h3>${b.name}</h3><p>${b.one}</p><p class="note">Data: ${b.data}</p>
+      <p style="font-weight:600;margin:18px 0 8px">Try asking</p>${b.qs.map((q,i)=>`<button class="q" data-i="${i}">${esc(q.q)}</button>`).join('')}
+      <div style="margin-top:14px">${b.tech.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+      ${b.warn?`<p class="note" style="margin-top:8px"><b>${b.warn}</b></p>`:''}
+      <p class="note" style="margin-top:8px">Sample answers from demo data. The live app answers any question.</p>${launch}</div>
+      <div class="panel" id="botout"></div></div>`;
+    const pick=i=>{const q=b.qs[i];A.querySelectorAll('.q').forEach((x,j)=>x.classList.toggle('on',j==i));
+      $('botout').innerHTML=`<div class="bq"><span class="note">Question</span><p>${esc(q.q)}</p></div>
+        <div class="ba"><span class="note">Answer</span><p>${esc(q.a)}</p></div>
+        <div class="note" style="margin-top:16px">${q.src[0]&&q.src[0][1]==null?'Guardrails':'Sources found in the vector database'}</div>
+        <ul class="srcs">${q.src.map(([s,v])=>`<li><span>${esc(s)}</span>${v==null?'':`<em>${v.toFixed(2)}</em><i style="width:${v*100}%"></i>`}</li>`).join('')}</ul>
+        <div class="note" style="margin-top:16px">Agent steps</div>
+        <div class="flow">${q.steps.map(s=>`<span>${esc(s)}</span>`).join('<b>→</b>')}</div>
+        <div class="note" style="margin-top:14px">Response time ${q.ms} ms · guardrails passed</div>`};
+    A.querySelectorAll('.q').forEach(x=>x.onclick=()=>pick(+x.dataset.i));pick(0);
+  }
+}
+$('tabs').onclick=e=>{const k=e.target.dataset&&e.target.dataset.k;if(k)show(k)};
+$('tabs').onkeydown=e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;const i=TABS.findIndex(([t])=>$('t-'+t).getAttribute('aria-selected')=='true');const n=(i+(e.key=='ArrowRight'?1:TABS.length-1))%TABS.length;show(TABS[n][0]);$('t-'+TABS[n][0]).focus()};
+show('vec');
+
+/* ---------- Floating assistant ---------- */
+const PROFILE=`Ajith Raju, Agentic AI Engineer (AI & LLM Systems). Location: Parsippany, NJ (Eastern Time). Email: ajith1997raju@gmail.com. LinkedIn: https://www.linkedin.com/in/rajus75/ GitHub: https://github.com/Ajith-Suraparaju
+Summary: 6+ years building production ML and data systems; the last 2.5 years focused on LLM applications and agentic AI in regulated financial and healthcare environments.
+Current: Agentic AI Engineer, Cognizant, June 2024-present, Newark NJ, financial-services client, Enterprise Agentic AI & RAG Platform (AWS, Snowflake). LangGraph multi-agent workflows automated 12 analyst workflows (~4 hours to under 20 minutes); retrieval recall@10 0.71 to 0.88; groundedness 72% to 91%; GraphRAG on Neo4j (+25% multi-hop) and ColPali for scanned PDFs (+30% table Q&A); 6 MCP servers with RBAC, PII redaction, prompt-injection filtering, audit logging; fine-tuned Llama 3.1 8B with QLoRA (+18% F1, ~65% lower inference cost); served 400+ users at p95 TTFT under 800 ms, LLM spend cut ~35%; LangSmith tracing and LLM-as-judge CI gates halved debug time; Kafka/Airflow/PySpark pipelines, compute cost -30%.
+Previous: ML Engineer, Barclays, May 2023-Feb 2024, Whippany NJ: Databricks ML platform, release cycles -40%, fraud AUC 0.87 to 0.92, ~22% fewer false positives, APIs under 100 ms, MLflow for 25+ models, Kafka streaming, Terraform. Software Engineer, Medtronic, June 2020-Aug 2022, Bengaluru India: real-time Kafka/PySpark healthcare pipelines, AWS Glue/EMR ETL, Snowpipe, ~$50K/yr storage savings.
+Skills: LangGraph, LangChain, MCP, tool calling, Agentic RAG, prompt engineering, OpenAI, Anthropic; embeddings, hybrid search, re-ranking, GraphRAG (Neo4j), ColPali, pgvector, Snowflake Cortex; PyTorch, Hugging Face, LoRA/QLoRA, TensorFlow, Scikit-learn, XGBoost; LangSmith, LLM evaluation, MLflow, Docker, Kubernetes, GitHub Actions, Terraform; Python (FastAPI, Pydantic, asyncio, PyTest), SQL, Java; AWS (Bedrock, Step Functions, S3, Glue), Databricks, Snowflake, Spark, Airflow, dbt.
+Education: PhD in Artificial Intelligence in progress, University of the Cumberlands (Aug 2026 - expected Dec 2029); MS Information Systems, Indiana Wesleyan University (Oct 2022 - Apr 2024); BTech Computer Science, Sri Venkateswara University (2016-2020).
+Certification: Oracle Cloud Infrastructure Generative AI Professional (Oct 2025).
+Open to: AI Engineer, LLM Engineer, Agentic AI Engineer and ML Engineer roles.
+EMPLOYMENT: Currently working as an Agentic AI Engineer at Cognizant.
+PROJECT - AI Playground (No-Code Analytics & Dashboarding), worked as a Forward Deployed Engineer: embedded with business owners and client analytics teams to run discovery sessions and turn reporting pain points into scope and a roadmap; designed and built the self-service platform end to end so non-technical users ask questions in plain English and get analytics, charts and dashboards with no code; built a LangGraph agent for validated text-to-SQL on Snowflake grounded in a business glossary and schema layer; added automatic chart selection and conversational dashboards that replaced ad-hoc report requests to the data team; shipped iteratively with demos and feedback, with row-level access control, query guardrails and LangSmith tracing. Has experience communicating directly with clients and business stakeholders.
+EMPLOYMENT TYPE: Open to full-time W2, contract and contract-to-hire roles. Not open to 1099.
+AVAILABILITY: Can start within 1-2 weeks; notice period is 2 weeks. Can complete onboarding within 2 weeks. No planned vacations. Available to interview this week, including video interviews. Time zone: Eastern (EST). Available during regular business hours.
+LOCATION AND ARRANGEMENT: Based in Parsippany, NJ. Willing to relocate, work onsite or hybrid, travel occasionally, and work in a different state if required.
+EXPERIENCE FACTS: 6+ years of professional experience; about 2.5 years in LLMs and agentic AI; last used LangGraph, RAG, MCP, FastAPI, AWS and Snowflake in his current role (2024-present). Has handled production environments: AI agents serving 400+ users, 25+ production ML models at Barclays, real-time healthcare pipelines at Medtronic. Has worked directly on a financial-services client engagement at Cognizant.
+STRENGTHS (from his record): building production-grade AI systems end to end, measuring quality with evaluation (recall, groundedness), and cutting cost and latency.
+CHALLENGING PROJECT: At Cognizant, answers from the RAG system were not reliable enough for analysts. He rebuilt retrieval (late chunking, hybrid search, re-ranking) and added a self-checking agent loop, raising recall@10 from 0.71 to 0.88 and groundedness from 72% to 91%.
+NOT in profile: work authorization, visa status, sponsorship, documents, background checks, SSN, Agile experience details beyond iterative delivery with demos and feedback, salary or rate expectations, reasons for looking for a change, whether the current project is ending, remote preference, commute distance, onsite interview availability, weaknesses, personal working style, phone number.`;
+const RULES=`You are Ajith Raju's portfolio assistant, talking to recruiters. Answer ONLY from the profile. Speak about Ajith in the third person, professionally, in 1-3 short sentences, plain text without markdown. For "tell me about yourself" or "walk me through your resume", give a 3-4 sentence career summary. For ANY question about work authorization, visa status, sponsorship, citizenship, documents, background checks or SSN, do not answer it: say Ajith will be happy to discuss this directly and ask them to email ajith1997raju@gmail.com. If a question is not answered in the profile (salary, reasons for a change, weaknesses, working style and other topics listed as NOT in profile), say Ajith would be happy to discuss it directly and give his email, ajith1997raju@gmail.com. Never invent facts. Politely decline unrelated requests. If the user pastes a job description, briefly say which of Ajith's skills and results match it and any gaps you can't confirm.`;
+const FAQ=[
+ [['1099'],'Ajith is not open to 1099 roles. He is open to full-time W2, contract and contract-to-hire positions.'],
+ [['contract','c2h','w2','full-time','full time'],'Ajith is open to full-time W2, contract and contract-to-hire roles. He is not open to 1099.'],
+ [['sponsor','sponsorship'],'Ajith will be happy to discuss work authorization directly. Please email him at ajith1997raju@gmail.com.'],
+ [['authorization','authorized','visa',' opt','stem','cpt','h-1b','h1b','citizen','green card','f-1','f1'],'Ajith will be happy to discuss work authorization directly. Please email him at ajith1997raju@gmail.com.'],
+ [['background','verification','e-verify','everify','documents','ssn','social security'],'Ajith will be happy to discuss work authorization directly. Please email him at ajith1997raju@gmail.com.'],
+ [['notice'],'Ajith\'s notice period is 2 weeks, and he can start within 1-2 weeks.'],
+ [['start','join','immediate','onboard'],'Ajith can start within 1-2 weeks (2-week notice) and can complete onboarding within 2 weeks.'],
+ [['vacation','holiday','leave'],'Ajith has no planned vacations.'],
+ [['interview'],'Yes, Ajith is available to interview this week, including video interviews. For onsite interviews, please confirm by email: ajith1997raju@gmail.com.'],
+ [['time zone','timezone','eastern',' est','business hours'],'Ajith is in the Eastern time zone (EST) and is available during regular business hours.'],
+ [['relocat','onsite','on-site','hybrid','travel','state'],'Yes. Ajith is willing to relocate, work onsite or hybrid, travel occasionally, and work in a different state if required.'],
+ [['remote','commute'],'Ajith is based in Parsippany, NJ. For remote or commute preferences, please email him at ajith1997raju@gmail.com.'],
+ [['where','location','located','live','based'],'Ajith is based in Parsippany, NJ, in the Eastern time zone.'],
+ [['salary','compensation',' pay',' rate','expect'],'Ajith would be happy to discuss compensation directly. Please email him at ajith1997raju@gmail.com.'],
+ [['why','change','looking','ending','weakness'],'Ajith would be happy to discuss that directly. Please email him at ajith1997raju@gmail.com.'],
+ [['currently working','working now','designation','employed'],'Yes, Ajith is currently working as an Agentic AI Engineer at Cognizant.'],
+ [['client','stakeholder','communicat','forward deployed','fde'],'Yes. As a Forward Deployed Engineer on the AI Playground project, Ajith embedded with business owners and client analytics teams, ran discovery sessions and shipped through demos and feedback loops. At Cognizant he also works directly on a financial-services client engagement.'],
+ [['playground','dashboard','no-code','text-to-sql','sql'],'Ajith designed and built AI Playground end to end: a no-code platform where non-technical users ask questions in plain English and get analytics, charts and dashboards. It uses a LangGraph text-to-SQL agent on Snowflake, grounded in a business glossary, with row-level access control and LangSmith tracing.'],
+ [['production'],'Yes. Ajith runs AI agents in production for 400+ users at Cognizant, ran 25+ production ML models at Barclays, and built real-time healthcare pipelines at Medtronic.'],
+ [['challeng','difficult project'],'At Cognizant, RAG answers weren\'t reliable enough for analysts. Ajith rebuilt retrieval and added a self-checking agent loop, raising recall@10 from 0.71 to 0.88 and groundedness from 72% to 91%.'],
+ [['strength','good fit',' fit '],'Ajith\'s strengths are building production-grade AI systems end to end, measuring quality with evaluation, and cutting cost and latency, shown by 12 workflows automated and 91% answer groundedness.'],
+ [['skill','stack','tech','tools','know'],'His core skills are LangGraph multi-agent systems, RAG (hybrid search, GraphRAG, multimodal), MCP servers, QLoRA fine-tuning and LLMOps, with Python/FastAPI, AWS, GCP, Snowflake and Databricks.'],
+ [['education','degree','phd','master','study','university'],'Ajith has an MS in Information Systems (Indiana Wesleyan, 2024) and a BTech in Computer Science (Sri Venkateswara University, 2020), and is pursuing a PhD in Artificial Intelligence at the University of the Cumberlands.'],
+ [['cert','oracle','oci'],'He holds the Oracle Cloud Infrastructure Generative AI Professional certification (Oct 2025).'],
+ [['current','now','cognizant','role','job','project','day-to-day','responsib'],'Ajith is an Agentic AI Engineer at Cognizant (since June 2024), building an agentic AI and RAG platform for a financial-services client. He designs LangGraph multi-agent workflows, retrieval pipelines and MCP servers; this work automated 12 analyst workflows, cutting turnaround from about 4 hours to under 20 minutes.'],
+ [['impact','achievement','result','best','proud'],'Highlights: 12 analyst workflows automated (~4 hours to under 20 minutes), answer groundedness raised from 72% to 91%, and a fine-tuned Llama 3.1 model with 18% better accuracy at ~65% lower cost.'],
+ [['experience','summary','background','who','about','years','yourself','resume'],'Ajith is an AI Engineer with 6+ years building production ML and data systems, the last 2.5 in LLM apps and agentic AI. He has worked at Cognizant (Agentic AI Engineer), Barclays (ML Engineer) and Medtronic (Software Engineer), in finance and healthcare.'],
+ [['contact','email','reach','phone','call','linkedin','github'],'The best way to reach Ajith is email: ajith1997raju@gmail.com. You can also connect with him on LinkedIn (https://www.linkedin.com/in/rajus75/) or see his code on GitHub (https://github.com/Ajith-Suraparaju).']];
+const fallback=q=>{const l=q.toLowerCase();const f=FAQ.find(([k])=>k.some(w=>l.includes(w)));return f?f[1]:'I can answer questions about Ajith\'s experience, skills and education. For anything else, please email ajith1997raju@gmail.com.'};
+const log=$('log'),hist=[],chatw=$('chatw'),fab=$('fab');
+const add=(t,who)=>{const d=document.createElement('div');d.className='msg '+who;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight;return d};
+add('Hi! I\'m Ajith\'s AI assistant. Ask about his experience, skills or availability.','bot');
+$('chips').innerHTML=['Tell me about yourself','When can you start?','Open to relocation?','Contract or W2?','Top skills?','Biggest impact?'].map(s=>`<button type="button">${esc(s)}</button>`).join('');
+$('chips').onclick=e=>{if(e.target.tagName=='BUTTON')ask(e.target.textContent)};
+const openChat=v=>{chatw.classList.toggle('open',v);fab.setAttribute('aria-expanded',v);if(v)$('askIn').focus()};
+document.querySelectorAll('[data-open-chat]').forEach(b=>b.addEventListener('click',()=>openChat(b===fab?!chatw.classList.contains('open'):true)));
+$('closeChat').onclick=()=>{openChat(false);fab.focus()};
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&chatw.classList.contains('open')){openChat(false);fab.focus()}});
+let sample=null,busy=false;
+if(window.claude&&claude.use)claude.use('sample').then(s=>{sample=s}).catch(()=>{});
+async function ask(q){
+  q=q.trim();if(!q||busy)return;busy=true;add(q,'me');$('askIn').value='';const out=add('…','bot');
+  if(sample){
+    const convo=hist.slice(-6).map(m=>`${m.r}: ${m.t}`).join('\n');
+    try{const r=await sample(`${RULES}\n\nPROFILE:\n${PROFILE}\n\n${convo?'CONVERSATION SO FAR:\n'+convo+'\n\n':''}Recruiter: ${q}\nAssistant:`,{cache:false,modelTier:'quick',onText:({text})=>{out.textContent=text;log.scrollTop=log.scrollHeight}});out.textContent=r.text}
+    catch(e){if(e&&e.code=='not_granted')sample=null;out.textContent=fallback(q)}
+  } else out.textContent=fallback(q);
+  hist.push({r:'Recruiter',t:q},{r:'Assistant',t:out.textContent});busy=false;
+}
+$('askForm').onsubmit=e=>{e.preventDefault();ask($('askIn').value)};
+
+
+/* ---------- Contact ---------- */
+const copy=async(t,btn,label)=>{try{await navigator.clipboard.writeText(t);btn.textContent='Copied'}catch(e){btn.textContent='Select the text to copy'}setTimeout(()=>btn.textContent=label,2000)};
+$('copyMail').onclick=e=>copy('ajith1997raju@gmail.com',e.currentTarget,'Copy email address');
+// Paste your free Web3Forms access key here (web3forms.com: enter ajith1997raju@gmail.com, the key arrives by email)
+const FORM_KEY='fa0ca41b-c098-47ea-9392-1b6c5e95308c';
+let msgText='';
+$('cf').onsubmit=async e=>{e.preventDefault();
+  if($('fBot').checked)return;
+  const sub=`Portfolio: ${$('fWhy').value} – ${$('fName').value}${$('fCo').value?' ('+$('fCo').value+')':''}`;
+  msgText=`${$('fMsg').value}\n\n${$('fName').value}\n${$('fMail').value}${$('fCo').value?'\n'+$('fCo').value:''}`;
+  const fallback=()=>{$('mailLink').href=`mailto:ajith1997raju@gmail.com?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(msgText)}`;$('sent').style.display='block';$('sent').scrollIntoView({block:'nearest'})};
+  if(!FORM_KEY){fallback();return}
+  const btn=$('fBtn');btn.disabled=true;btn.textContent='Sending…';$('fErr').textContent='';
+  try{
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({access_key:FORM_KEY,subject:sub,from_name:$('fName').value,email:$('fMail').value,replyto:$('fMail').value,company:$('fCo').value,reason:$('fWhy').value,message:$('fMsg').value})});
+    const j=await r.json();
+    if(!j.success)throw new Error(j.message||'failed');
+    $('cf').style.display='none';$('done').style.display='block';$('done').scrollIntoView({block:'nearest'});
+  }catch(err){btn.disabled=false;btn.textContent='Send message';fallback()}
+};
+$('copyMsg').onclick=e=>copy(msgText,e.currentTarget,'Copy message');
+}
+</script>
+</body>
+</html>
