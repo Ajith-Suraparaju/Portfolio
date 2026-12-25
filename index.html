@@ -153,7 +153,7 @@ nav.open{background:var(--bg);color:var(--ink);border-color:var(--line)}
   <p class="lead rv">Three systems, from the problem to production results. Each case study shows the architecture, the decisions behind it and what changed for the team.</p>
   <div class="cases" id="caseCards"></div>
   <div style="margin-top:clamp(56px,8vw,88px)">
-  <div class="gh-head rv"><div><h3 style="font-size:clamp(24px,2.6vw,30px)">More on GitHub</h3><p class="note" style="margin:6px 0 0">Code I share publicly, most recently updated first</p></div><a class="btn" href="https://github.com/Ajith-Suraparaju" target="_blank" rel="noopener">View all on GitHub ↗</a></div>
+  <div class="gh-head rv"><div><h3 style="font-size:clamp(24px,2.6vw,30px)">More on GitHub</h3><p class="note" style="margin:6px 0 0">Code I share publicly</p></div><a class="btn" href="https://github.com/Ajith-Suraparaju" target="_blank" rel="noopener">View all on GitHub ↗</a></div>
   <div class="repos rv" id="repos"></div>
   </div>
 </div></section>
@@ -536,11 +536,12 @@ const SK=[['Agentic AI & LLMs','agent',['LangGraph','LangChain','MCP','Tool call
 const SC=['#3b5bdb','#6741d9','#0c8599','#9c36b5','#3b5bdb','#6741d9'];$('skills').innerHTML=SK.map(([h,i,t],n)=>`<div class="sk" style="--c:${SC[n]}"><h3><span class="ico">${svg(IC[i])}</span>${h}</h3><ul>${t.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
 
 /* ===== Proof: GitHub + quotes ===== */
-const repoCard=r=>`<a class="repo" href="${esc(r.u)}" target="_blank" rel="noopener"><b>${esc(r.n)}</b><p>${esc(r.d||'No description yet.')}</p><div class="meta">${r.l?`<span>${esc(r.l)}</span>`:''}<span>★ ${Number(r.s)||0}</span>${r.t?`<span>Updated ${esc(r.t)}</span>`:''}</div></a>`;
-const FALLBACK=[{n:'ai-ecommerce',d:'AI e-commerce playground: shopping agent, text-to-SQL and a 3D vector view of retrieval.',l:'Python',s:0,u:REPO},{n:'Portfolio',d:'This website: case studies, live demos and an AI assistant.',l:'HTML',s:0,u:'https://github.com/'+GH_USER+'/Portfolio'}];
+const DESC={portfolio:'This website: case studies with architecture diagrams, a live AI Playground, an AI assistant and a contact form, built as one fast HTML page on GitHub Pages.'};
+const repoCard=r=>`<a class="repo" href="${esc(r.u)}" target="_blank" rel="noopener"><b>${esc(r.n)}</b><p>${esc(r.d||DESC[r.n.toLowerCase()]||'Source code on GitHub.')}</p>${r.l?`<div class="meta"><span>${esc(r.l)}</span></div>`:''}</a>`;
+const FALLBACK=[{n:'ai-ecommerce',d:'Live AI playground on 1M e-commerce orders: LangGraph agents, text-to-SQL, RAG, MCP and PyTorch models. FastAPI + Docker + HTTPS',l:'Python',u:REPO},{n:'Portfolio',d:'',l:'HTML',u:'https://github.com/'+GH_USER+'/Portfolio'}];
 $('repos').innerHTML=FALLBACK.map(repoCard).join('');
 fetch(`https://api.github.com/users/${GH_USER}/repos?sort=pushed&per_page=30`).then(r=>r.ok?r.json():Promise.reject()).then(list=>{
-  const rs=list.filter(r=>!r.fork&&!r.archived&&r.name.toLowerCase()!==GH_USER.toLowerCase()).slice(0,6).map(r=>({n:r.name,d:r.description,l:r.language,s:r.stargazers_count,u:/^https:\/\/github\.com\//.test(r.html_url)?r.html_url:'https://github.com/'+GH_USER,t:new Date(r.pushed_at).toLocaleDateString('en-US',{month:'short',year:'numeric'})}));
+  const rs=list.filter(r=>!r.fork&&!r.archived&&r.name.toLowerCase()!==GH_USER.toLowerCase()).slice(0,6).map(r=>({n:r.name,d:r.description,l:r.language,u:/^https:\/\/github\.com\//.test(r.html_url)?r.html_url:'https://github.com/'+GH_USER}));
   if(rs.length)$('repos').innerHTML=rs.map(repoCard).join('');
 }).catch(()=>{});
 if(QUOTES.length){$('quotes').hidden=false;$('quotes').innerHTML=QUOTES.map(q=>`<figure class="quote rv in" style="margin:0"><blockquote>“${esc(q.q)}”</blockquote><cite>${esc(q.n)} · ${esc(q.r)}</cite></figure>`).join('')}
