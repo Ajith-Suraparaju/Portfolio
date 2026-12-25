@@ -54,7 +54,7 @@ button,input,textarea,select{font:inherit}input,textarea,select{font-size:16px}:
 
 <style>
 nav{position:fixed;inset:0 0 auto;z-index:30;transition:background .3s,border-color .3s,color .3s;color:var(--nink);border-bottom:1px solid transparent}
-nav.solid{background:#0b1a3aeb;backdrop-filter:blur(12px);color:var(--ink);border-color:var(--line)}
+nav.solid{background:#0b1a3af7;color:var(--ink);border-color:var(--line)}
 nav .wrap{display:flex;align-items:center;gap:24px;min-height:68px}
 nav .me{font:700 18px/1 var(--disp);text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px;letter-spacing:-.01em}
 nav .me i{width:10px;height:10px;border-radius:50%;background:var(--grad)}
@@ -146,6 +146,9 @@ nav.open{background:var(--bg);color:var(--ink);border-color:var(--line)}
 .shot table{width:100%;border-collapse:collapse;font-size:13px}.shot td{padding:6px 4px;border-bottom:1px solid #273b70;color:#dfe3f3}.shot td:last-child{text-align:right}
 .shot svg{display:block;width:100%;height:auto}
 .illu{font-size:13px;color:#c5cbe0;margin:10px 2px 0;text-align:right}
+.real{margin:0}.real .shot img{display:block;width:100%;height:auto;background:#fff}.real figcaption{font-size:14px;color:var(--mute);margin-top:10px}.shotwrap .real figcaption{color:#dfe4ff;text-align:right;font-size:13px}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}.gal a{text-decoration:none;color:inherit;display:block;transition:transform .3s var(--ease)}.gal a:hover{transform:translateY(-3px)}.gal .wide{grid-column:1/-1}
+@media(max-width:760px){.gal{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.cases,.case-card.big{grid-template-columns:minmax(0,1fr)}.case-card.big.rev>div:first-child{order:0}}
 </style>
 <section id="work" class="light"><div class="wrap">
@@ -160,7 +163,7 @@ nav.open{background:var(--bg);color:var(--ink);border-color:var(--line)}
 
 <style>
 #playground{background:radial-gradient(55% 45% at 15% 0%,#4c6ef540,transparent 70%),radial-gradient(45% 45% at 100% 100%,#7950f236,transparent 70%),linear-gradient(170deg,#0b1a3a 0%,#132a63 55%,#172f70 100%);color:var(--nink);--mute:var(--nmute);--line:var(--nline);--card:var(--night2);--acc:var(--nacc);--paper:var(--night2)}
-#playground .lead{color:var(--nmute)}
+#playground .lead{color:var(--nmute)}#playground .real figcaption,#playground .note{color:var(--nmute)}
 .launch{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;padding:clamp(22px,3vw,32px);border:1px solid var(--nline);border-radius:24px;background:linear-gradient(120deg,#22408f,#3a2c8c 60%,#1a3272);margin-bottom:48px}
 .launch h3{font-size:clamp(22px,2.4vw,28px)}.launch p{color:var(--nmute);margin:8px 0 0}
 
@@ -193,16 +196,19 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;p
   <h2 class="rv">AI Playground</h2>
   <p class="lead rv">Don't just read about my work, try it. The live app runs the real agents. The previews below show how they work, step by step.</p>
   <div class="launch rv">
-    <div><h3>The live app is at ai.ajithraju.com</h3><p>Built on 1M e-commerce orders: chat with LangGraph agents, turn questions into SQL and explore the 3D vector view.</p></div>
+    <div><h3>The live app is at ai.ajithraju.com</h3><p>Marketplace AI on 1M e-commerce orders: ask in plain English and watch LangGraph agents query data, search policies and run ML models, with every step shown.</p></div>
     <div class="cta"><a class="btn pri" href="https://ai.ajithraju.com/chat" target="_blank" rel="noopener">Open the live app ↗</a><a class="btn" href="https://github.com/Ajith-Suraparaju/ai-ecommerce" target="_blank" rel="noopener">View the code</a></div>
   </div>
+  <h3 class="rv" style="font-size:clamp(24px,2.6vw,30px);margin:0 0 20px">Inside the live app</h3>
+  <div class="rv" id="appGal" style="margin-bottom:56px"></div>
+  <h3 class="rv" style="font-size:clamp(24px,2.6vw,30px);margin:0 0 20px">How it works, step by step</h3>
   <div class="tabs" role="tablist" aria-label="Playground previews" id="tabs"></div>
   <div id="demoArea" role="tabpanel"></div>
 </div></section>
 
 <style>
 section.light{position:relative;isolation:isolate}
-.snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.snowbox{position:absolute;inset:0;pointer-events:none;z-index:-1;clip-path:inset(0)}.snow{position:sticky;top:0;display:block;width:100%;height:100vh;height:100lvh}
 #work,#about{background:radial-gradient(60% 50% at 100% 0%,#d6e8ff 0%,transparent 70%),radial-gradient(50% 45% at 0% 100%,#e4efff 0%,transparent 70%),linear-gradient(180deg,#ffffff 0%,#f3f8ff 100%)}
 #experience,#education{background:radial-gradient(55% 50% at 0% 0%,#d9eaff 0%,transparent 70%),linear-gradient(180deg,#eef5ff 0%,#f8fbff 100%)}
 #contact{background:radial-gradient(55% 60% at 0% 100%,#d6e8ff 0%,transparent 70%),radial-gradient(45% 50% at 100% 0%,#e6e4ff 0%,transparent 70%),linear-gradient(180deg,#ffffff 0%,#f1f7ff 100%)}
@@ -339,7 +345,7 @@ footer b{color:var(--nink);font:600 18px/1 var(--disp)}footer nav{all:unset;disp
 <style>
 .sheet{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;display:none;opacity:0;transform:translateY(24px);transition:opacity .4s var(--ease),transform .4s var(--ease)}
 .sheet.open{display:block}.sheet.show{opacity:1;transform:none}
-.sbar{position:sticky;top:0;z-index:2;background:light-dark(#ffffffeb,#0b0d12eb);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.sbar{position:sticky;top:0;z-index:2;background:light-dark(#fffffff7,#0b1a3af7);border-bottom:1px solid var(--line)}
 .sbar .wrap{display:flex;align-items:center;gap:16px;min-height:64px}.sbar button{min-height:44px}.sbar span{color:var(--mute);font-size:14px;margin-left:auto}
 .cs{padding:clamp(48px,7vw,96px) 0}
 .cs .k{color:var(--acc);font-weight:600;margin-bottom:18px}
@@ -368,7 +374,7 @@ footer b{color:var(--nink);font:600 18px/1 var(--disp)}footer nav{all:unset;disp
 .chatw>*:not(.csnow){position:relative;z-index:1}
 .chatw.light .chead{background:linear-gradient(120deg,#e6f0ff,#efeaff);border-color:#d6e4fb}
 .chatw.light .chead i{background:var(--bgrad)}.chatw.light .chead i::after{border-color:#e6f0ff}
-.chatw.light .msg.bot{background:#ffffffd9;border:1px solid #dbe7fb;color:#0b0d16;backdrop-filter:blur(2px)}
+.chatw.light .msg.bot{background:#ffffffeb;border:1px solid #dbe7fb;color:#0b0d16}
 .chatw.light .chips2 button{background:#ffffffcc;border-color:#d3e1f8}
 .chatw.light .ask{border-color:#d6e4fb;background:#ffffff99}.chatw.light .ask input{background:#fff;border-color:#cfdcf5}@keyframes pop{from{opacity:0;transform:scale(.94) translateY(10px)}}
 .chead{padding:16px 18px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}
@@ -427,25 +433,27 @@ const CASES=[
    {id:'hu',c:4,r:2,t:'Human approval',s:'High-risk steps only',d:1}],
    e:[['u','g'],['g','sv'],['sv','ra'],['sv','sq'],['sv','ac'],['ra','kb'],['sq','sf'],['ac','hu']],
    grp:{r:3,t:'Shared services',s:'LangSmith tracing · LLM-as-judge eval gates in CI · fine-tuned Llama 3.1 8B for extraction'}}},
- {id:'case-playground',k:'PhD research project · University of the Cumberlands · 2026',t:'No-code analytics: ask in plain English, get a dashboard',short:'A real-world problem I researched: in e-commerce, simple business questions wait on someone who can write SQL. I built an agentic platform that answers them in plain English.',
-  nums:[['1M','e-commerce orders in the demo'],['Text→SQL','validated, glossary-grounded'],['0 code','needed by users'],['Live','public demo']],
-  problem:'In e-commerce businesses, everyday questions like "which categories grew last month?" often wait on someone who can write SQL. I took this real-world scenario as a research problem: can an AI agent answer business questions accurately, safely and with no code?',
-  role:'Research project during my PhD in AI at the University of the Cumberlands. I talked with people in my network who work in e-commerce about the questions they ask and the reports they wait for, then designed and built the platform end to end.',
-  steps:[['Start with real questions.','Conversations with people who work in e-commerce shaped which questions the agent must answer and which metric definitions matter.'],['Ground the agent in the business.','A business glossary and schema layer give the LangGraph agent clear metric definitions, so "revenue" always means the same thing.'],['Validate before running.','Generated SQL passes query guardrails and row-level access rules before it runs.'],['Answers people can use.','Automatic chart selection and conversational dashboards let users refine results with follow-up questions.'],['Measure and observe.','LangSmith tracing records every step the agent takes, so a wrong answer can be traced and fixed.']],
-  results:['Non-technical users can get analytics, charts and dashboards without writing code.','A live public demo at ai.ajithraju.com runs on 1M e-commerce orders.','Every answer is validated, access-controlled and traceable.'],
-  stack:['LangGraph','Text-to-SQL','RAG','MCP','PyTorch','FastAPI','Docker','Streamlit','Snowflake','LangSmith'],
-  note:'Try the public demo at ai.ajithraju.com.',live:1,
+ {id:'case-playground',k:'PhD research project · University of the Cumberlands · 2026',t:'Marketplace AI: an agentic assistant over 1M e-commerce orders',short:'A real-world problem I researched: in e-commerce, business questions wait on someone who can write SQL. I built agents that answer in plain English and show exactly how they got there.',
+  nums:[['1M','orders across 8 tables'],['9','AI capabilities, one API'],['SQL + RAG + ML','tools the agents call'],['Live','public demo']],
+  problem:'In e-commerce businesses, everyday questions like "which states have the most late deliveries, and what do we owe those customers?" mix data, policy and prediction, and usually wait on an analyst. I took this real-world scenario as a research problem: can AI agents answer such questions accurately, transparently and safely?',
+  role:'Research project during my PhD in AI at the University of the Cumberlands. I talked with people in my network who work in e-commerce about the questions they ask, then designed and built the whole system end to end: data, models, agents, API and the live app.',
+  steps:[['A real data foundation.','1M orders across 8 marketplace tables, loaded into a DuckDB warehouse with a feature store.'],['Agents with clear jobs.','A LangGraph supervisor routes each request to a SQL analyst that repairs its own failed queries, a knowledge agent that searches store policies with RAG (Chroma and FAISS), or an ML predictor built with scikit-learn and PyTorch.'],['Humans stay in control.','Refunds over R$500 pause for human approval, and the workflow state is checkpointed so it can resume.'],['Answers you can check.','Every answer shows "How I answered this": the exact tools and SQL used. A 3D vector view shows where the question sits among policies, products, sellers and reviews.'],['Built like a product.','One FastAPI backend with JWT auth serves nine capabilities, an MCP server exposes the same tools to Claude Desktop or any MCP client, LoRA/QLoRA fine-tuned models cover specialised tasks, and a daily AI budget with cached answers keeps the public demo affordable.']],
+  results:['Plain-English questions return real numbers with their sources, for example the three states with the highest late-delivery rate and the policy that applies.','Nine AI-engineering capabilities run behind one API: data, ML, LLM basics, RAG, agents, LangGraph, MCP and fine-tuning.','A live public demo anyone can try, with cost controls built in.'],
+  stack:['LangGraph','LangChain','RAG','Chroma','FAISS','DuckDB','PyTorch','scikit-learn','FastAPI','JWT','MCP','LoRA / QLoRA','Gemini','OpenRouter','Streamlit','Docker'],
+  note:'Diagram simplified from the architecture in the live app.',live:1,gallery:1,
   dg:{cols:5,rows:4,n:[
-   {id:'bg',c:2,r:0,t:'Business glossary',s:'Metrics · schema layer'},
-   {id:'u',c:0,r:1,t:'Business user',s:'Asks in plain English'},
-   {id:'ui',c:1,r:1,t:'Streamlit app',s:'Chat + dashboards'},
-   {id:'ag',c:2,r:1,t:'LangGraph agent',s:'Plans · writes SQL',a:1},
-   {id:'gd',c:3,r:1,t:'Query guardrails',s:'Validation · row-level access',d:1},
-   {id:'sf',c:4,r:1,t:'Snowflake',s:'Runs the query'},
-   {id:'ch',c:4,r:2,t:'Chart selection',s:'Picks the right chart'},
-   {id:'db',c:1,r:2,t:'Dashboard',s:'Refine with follow-ups'}],
-   e:[['u','ui'],['ui','ag'],['bg','ag'],['ag','gd'],['gd','sf'],['sf','ch'],['ch','db']],
-   grp:{r:3,t:'Observability',s:'LangSmith tracing on every step · demos and feedback loops with users'}}},
+   {id:'sq',c:3,r:0,t:'SQL analyst',s:'Repairs its own errors'},
+   {id:'db',c:4,r:0,t:'DuckDB',s:'1M orders · 8 tables'},
+   {id:'u',c:0,r:1,t:'Visitor',s:'Streamlit chat'},
+   {id:'api',c:1,r:1,t:'FastAPI',s:'JWT · async'},
+   {id:'sv',c:2,r:1,t:'LangGraph supervisor',s:'Routes each request',a:1},
+   {id:'kn',c:3,r:1,t:'Knowledge agent',s:'RAG over policies'},
+   {id:'vd',c:4,r:1,t:'Vector DB',s:'Chroma · FAISS'},
+   {id:'hu',c:1,r:2,t:'Human approval',s:'Refunds over R$500',d:1},
+   {id:'rf',c:2,r:2,t:'Refund agent',s:'Auto or human path'},
+   {id:'pr',c:3,r:2,t:'Predictor',s:'scikit-learn · PyTorch'}],
+   e:[['u','api'],['api','sv'],['sv','sq'],['sv','kn'],['sv','pr'],['sv','rf'],['rf','hu'],['sq','db'],['kn','vd']],
+   grp:{r:3,t:'Also built',s:'MCP server for any MCP client · LoRA/QLoRA fine-tuned models · Gemini and OpenRouter LLMs'}}},
  {id:'case-fraud',k:'Barclays · Enterprise ML platform · 2023–2024',t:'A fraud-detection ML platform that ships models 40% faster',short:'Fraud models took too long to release and flagged too many genuine customers. I built the platform and models to fix both.',
   nums:[['0.87→0.92','fraud model AUC'],['−22%','false positives'],['−40%','release cycle time'],['25+','production models']],
   problem:'Fraud models were slow to move from notebook to production, and false positives blocked genuine customers and buried investigators in alerts.',
@@ -486,7 +494,11 @@ const SHOTS={
 <em>FROM</em> orders o <em>JOIN</em> products p <em>USING</em> (product_id)
 <em>GROUP BY</em> 1 <em>ORDER BY</em> 2 <em>DESC LIMIT</em> 5;</pre><div class="ch">${[['Laptops',100,'$184K'],['Headphones',52,'$96K'],['Running shoes',39,'$72K'],['Kitchen',28,'$52K'],['Fitness',21,'$39K']].map(([n,w,v])=>`<div><span>${n}</span><i style="width:${w}%"></i><em>${v}</em></div>`).join('')}</div>`,ft:['Query validated · row-level access on','Add to dashboard +']},
  'case-fraud':{url:'ml-platform · model registry',body:`<div class="row"><b>fraud-detector · v12</b><span class="pill2 ok">Production</span></div><svg viewBox="0 0 300 90" aria-hidden="true"><defs><linearGradient id="sl" x1="0" x2="1"><stop offset="0" stop-color="#3b5bdb"/><stop offset="1" stop-color="#b197fc"/></linearGradient></defs><path d="M0 80H300M0 50H300M0 20H300" stroke="#273b70"/><path d="M5 72 L55 66 L105 60 L155 44 L205 34 L255 22 L295 16" fill="none" stroke="url(#sl)" stroke-width="3" stroke-linecap="round"/><text x="5" y="88" fill="#a1a7b8" font-size="11">AUC 0.87</text><text x="295" y="11" fill="#c5cbe0" font-size="11" text-anchor="end">0.92</text></svg><table><tr><td>fraud-detector v12</td><td><span class="pill2 ok">Production</span></td></tr><tr><td>fraud-detector v13</td><td><span class="pill2 cn">Canary 5%</span></td></tr><tr><td>feature drift check</td><td><span class="pill2 sg">No drift</span></td></tr></table>`,ft:['p95 latency under 100 ms','25+ models monitored']}};
-let shotN=0;const shot=id=>{const s=SHOTS[id];const u='s'+(++shotN);return `<div class="shotwrap"><div class="shot"><div class="bar"><i></i><i></i><i></i><span>${s.url}</span></div><div class="bd">${s.body.replace(/id="sl"/g,`id="${u}"`).replace(/url\(#sl\)/g,`url(#${u})`)}</div><div class="ft"><span>${s.ft[0]}</span><span>${s.ft[1]}</span></div></div><p class="illu">Illustrated view of the interface</p></div>`};
+const GAL=[{src:'app-chat.jpg',w:1014,h:502,t:'An answer with real numbers, and the 3D vector view of where the question sits'},{src:'app-langgraph.jpg',w:1025,h:540,t:'The LangGraph multi-agent workflow, with a human-approval path'},{src:'app-steps.jpg',w:586,h:432,t:'"How I answered this": every tool call and SQL query, shown to the user'},{src:'app-architecture.jpg',w:1027,h:691,t:'Project overview: 1M orders, the full tech stack and the system architecture'}];
+const frame=(g,url,lazy=true,cap)=>`<figure class="real"><div class="shot"><div class="bar"><i></i><i></i><i></i><span>${url||'ai.ajithraju.com'}</span></div><img src="${g.src}" width="${g.w}" height="${g.h}" alt="${esc(g.t)}" ${lazy?'loading="lazy"':''} decoding="async"></div><figcaption${cap?' class="illu"':''}>${esc(cap||g.t)}</figcaption></figure>`;
+const gallery=()=>`<div class="gal">${GAL.map((g,i)=>`<a href="${g.src}" target="_blank" rel="noopener" class="${i==0||i==3?'wide':''}">${frame(g,i==0?'ai.ajithraju.com/chat':i==1?'ai.ajithraju.com/langgraph':i==2?'ai.ajithraju.com/chat':'ai.ajithraju.com')}</a>`).join('')}</div><p class="note" style="margin-top:10px">Real screenshots from the live app. Click any image to see it full size.</p>`;
+let shotN=0;const shot=id=>{if(id=='case-playground')return `<div class="shotwrap">${frame(GAL[0],'ai.ajithraju.com/chat',false,'Real screenshot from the live app')}</div>`;const s=SHOTS[id];const u='s'+(++shotN);return `<div class="shotwrap"><div class="shot"><div class="bar"><i></i><i></i><i></i><span>${s.url}</span></div><div class="bd">${s.body.replace(/id="sl"/g,`id="${u}"`).replace(/url\(#sl\)/g,`url(#${u})`)}</div><div class="ft"><span>${s.ft[0]}</span><span>${s.ft[1]}</span></div></div><p class="illu">Illustrated view of the interface</p></div>`};
+$('appGal').innerHTML=gallery();
 $('caseCards').innerHTML=CASES.map((c,i)=>`<a class="case-card rv big${i%2?' rev':''}" href="#${c.id}"><div><div class="k">${esc(c.k)}</div><h3>${esc(c.t)}</h3><p>${esc(c.short)}</p><div class="nums">${c.nums.slice(0,3).map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('')}</div><span class="more">Read the case study <i>→</i></span></div><div aria-hidden="true">${shot(c.id)}</div></a>`).join('');
 
 const sheet=$('sheet');let lastFocus=null;
@@ -497,7 +509,7 @@ function openCase(id){
   $('csBody').innerHTML=`<div class="k">${esc(c.k)}</div><h2 id="csTitle" tabindex="-1">${esc(c.t)}</h2><p class="lede">${esc(c.problem)}</p>
    <div class="csnums">${c.nums.map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('')}</div>
    <div class="csgrid"><h3>My role</h3><p>${esc(c.role)}</p></div>
-   <div class="csgrid"><h3>The product</h3><div style="max-width:760px">${shot(c.id)}</div></div>
+   <div class="csgrid"><h3>The product</h3><div>${c.gallery?gallery():`<div style="max-width:760px">${shot(c.id)}</div>`}</div></div>
    <div class="csgrid"><h3>Architecture</h3><div><div class="diagram scroll">${diagram(c.dg)}</div><p class="dnote">${esc(c.note)}${innerWidth<800?' Scroll sideways to see the full diagram.':''}</p></div></div>
    <div class="csgrid"><h3>How I built it</h3><ol>${c.steps.map(([b,s])=>`<li><b>${esc(b)}</b> ${esc(s)}</li>`).join('')}</ol></div>
    <div class="csgrid"><h3>Results</h3><ol>${c.results.map(r=>`<li>${esc(r)}</li>`).join('')}</ol></div>
@@ -509,7 +521,7 @@ function openCase(id){
 function closeCase(silent){
   if(!sheet.classList.contains('open'))return;sheet.classList.remove('show');document.body.style.overflow='';
   setTimeout(()=>sheet.classList.remove('open'),reduce?0:300);
-  if(!silent){history.replaceState(null,'','#work');document.getElementById('work').scrollIntoView({behavior:'instant'})}
+  if(!silent){try{history.replaceState(null,'','#work')}catch(e){try{location.hash='work'}catch(_){}}document.getElementById('work').scrollIntoView({behavior:'instant'})}
   if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});
 }
 const route=()=>{const h=location.hash.slice(1);if(h.startsWith('case-'))openCase(h);else closeCase(true)};
@@ -564,7 +576,7 @@ function embed(q){const w=q.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);co
 const nearest=(qp,k)=>PTS.map(pt=>{const d=Math.hypot(pt.p[0]-qp[0],pt.p[1]-qp[1],pt.p[2]-qp[2]);return {pt,d,sim:Math.max(0,1-d/2.6)}}).sort((a,b)=>a.d-b.d).slice(0,k);
 function cloud(cv,o){
   const ctx=cv.getContext('2d');let W=0,H=0,a=.6,b=.32,q=null,hits=[],drag=null,vis=true;
-  const size=()=>{const r=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);draw()};
+  const size=()=>{const r=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,1.5);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);draw()};
   const ro=new ResizeObserver(size);ro.observe(cv);
   const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting});io.observe(cv);
   function proj(p){const ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);const x1=p[0]*ca+p[2]*sa,z1=-p[0]*sa+p[2]*ca,y1=p[1]*cb-z1*sb,z2=p[1]*sb+z1*cb;const f=4/(4+z2),S=Math.min(W,H)*.29;return [W/2+x1*f*S,H/2-y1*f*S,f,z2]}
@@ -576,13 +588,13 @@ function cloud(cv,o){
     if(q){const qs=proj(q);ctx.globalAlpha=.9;const lg=ctx.createLinearGradient(0,0,W,H);lg.addColorStop(0,'#7c9cff');lg.addColorStop(1,'#b197fc');ctx.strokeStyle=lg;ctx.lineWidth=1.5;hits.forEach(h=>{const s=proj(h.pt.p);ctx.beginPath();ctx.moveTo(qs[0],qs[1]);ctx.lineTo(s[0],s[1]);ctx.stroke()})}
     pr.forEach(({pt,s})=>{const on=hs.has(pt);ctx.globalAlpha=on?1:(.25+.35*(s[2]-.7));ctx.fillStyle=on?(hits.findIndex(h=>h.pt==pt)%2?'#c4b5fd':'#91a7ff'):'#d6deff';ctx.beginPath();ctx.arc(s[0],s[1],(on?5.5:3.4)*s[2],0,7);ctx.fill()});
     ctx.globalAlpha=1;
-    if(o.labels){ctx.font='500 12px Inter,sans-serif';ctx.fillStyle='#b4c2e3';CATS.forEach((c,i)=>{if(o.qLabel&&hits.some(h=>h.pt.cat==i))return;const s=proj(c.c);tx(c.n,s[0]+12,s[1]-14)})}
+    if(o.labels){ctx.font='500 12px Inter,sans-serif';ctx.fillStyle='#b4c2e3';CATS.forEach((c,i)=>{if(hits.some(h=>h.pt.cat==i))return;const s=proj(c.c);tx(c.n,s[0]+12,s[1]-14)})}
     if(o.hitLabels){ctx.font='500 12px Inter,sans-serif';ctx.fillStyle='#eef0f4';hits.slice(0,3).forEach((h,j)=>{const s=proj(h.pt.p);tx(h.pt.name,s[0]+9,s[1]+4+(j%2?8:-4))})}
     if(q){const qs=proj(q);ctx.fillStyle='#ffffff';ctx.beginPath();ctx.arc(qs[0],qs[1],7,0,7);ctx.fill();ctx.strokeStyle='#b197fc';ctx.lineWidth=3;ctx.beginPath();ctx.arc(qs[0],qs[1],12,0,7);ctx.stroke();ctx.fillStyle='#eef0f4';ctx.font='600 13px "Space Grotesk",sans-serif';const ql=o.qLabel||'Your question',qw=ctx.measureText(ql).width;o.qLabel?tx(ql,qs[0]+18+qw>W-8?qs[0]-18-qw:qs[0]+18,qs[1]-22):tx(ql,qs[0]-qw/2,qs[1]+32)}
   }
   function set(qp,k){q=qp;hits=qp?nearest(qp,k):[];draw();return hits}
   if(o.drag){cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY,a,b];cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing'});cv.addEventListener('pointermove',e=>{if(!drag)return;a=drag[2]+(e.clientX-drag[0])*.01;b=Math.max(-1.3,Math.min(1.3,drag[3]+(e.clientY-drag[1])*.01));draw()});cv.addEventListener('pointerup',()=>{drag=null;cv.style.cursor=''})}
-  if(o.spin&&!reduce){const tick=()=>{if(vis&&!document.hidden){a+=.0025;draw()}requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+  if(o.spin&&!reduce){let lt=0;const tick=t=>{requestAnimationFrame(tick);if(!vis||document.hidden||drag||t-lt<32)return;lt=t;a+=.005;draw()};requestAnimationFrame(tick)}
   return {set};
 }
 cloud($('heroCloud'),{spin:true,labels:true,qLabel:'"running shoes under $100"'}).set(embed('running shoes under $100').p,4);
@@ -655,21 +667,24 @@ const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.
 ['work','playground','experience','about','contact'].forEach(id=>sio.observe($(id)));
 route();
 
-/* ===== Snowfall on light sections ===== */
+/* ===== Snowfall on light sections (viewport-sized, 30 fps) ===== */
 document.querySelectorAll('section.light').forEach(sec=>{
-  const cv=document.createElement('canvas');cv.className='snow';cv.setAttribute('aria-hidden','true');sec.prepend(cv);
-  const ctx=cv.getContext('2d');let W=0,H=0,fl=[],on=false,raf=0;
-  const make=()=>{const n=Math.min(80,Math.round(W*H/17000));fl=Array.from({length:n},()=>{const r=Math.random();return {x:Math.random()*W,y:Math.random()*H,s:r<.12?3.2+Math.random()*2.6:1+Math.random()*1.8,v:.25+Math.random()*.55,d:Math.random()*6.28,a:.25+Math.random()*.4,star:r<.12,rot:Math.random()*6.28}})};
-  const size=()=>{const r=sec.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,1.5);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);make();draw()};
+  const box=document.createElement('div');box.className='snowbox';box.setAttribute('aria-hidden','true');
+  const cv=document.createElement('canvas');cv.className='snow';box.appendChild(cv);sec.prepend(box);
+  const ctx=cv.getContext('2d');let W=0,H=0,fl=[],on=false,raf=0,lt=0;
+  const make=()=>{const n=Math.min(56,Math.round(W*H/16000));fl=Array.from({length:n},()=>{const r=Math.random();return {x:Math.random()*W,y:Math.random()*H,s:r<.12?3.2+Math.random()*2.4:1+Math.random()*1.7,v:.5+Math.random()*1.1,d:Math.random()*6.28,a:.25+Math.random()*.4,star:r<.12,rot:Math.random()*6.28}})};
+  const size=()=>{const r=cv.getBoundingClientRect();if(!r.width)return;W=r.width;H=r.height;cv.width=W;cv.height=H;make();draw()};
   const flake=f=>{ctx.globalAlpha=f.a;if(!f.star){ctx.fillStyle='#9cc6ff';ctx.beginPath();ctx.arc(f.x,f.y,f.s,0,6.283);ctx.fill();return}
-    ctx.strokeStyle='#8ab9ff';ctx.lineWidth=1.1;ctx.lineCap='round';ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.rot);
-    for(let i=0;i<6;i++){ctx.rotate(1.0472);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-f.s*2);ctx.moveTo(0,-f.s*1.2);ctx.lineTo(f.s*.6,-f.s*1.7);ctx.moveTo(0,-f.s*1.2);ctx.lineTo(-f.s*.6,-f.s*1.7);ctx.stroke()}ctx.restore()};
-  function draw(){ctx.clearRect(0,0,W,H);fl.forEach(flake);ctx.globalAlpha=1}
-  function tick(){fl.forEach(f=>{f.y+=f.v;f.d+=.01;f.x+=Math.sin(f.d)*.35;f.rot+=.004;if(f.y>H+10){f.y=-10;f.x=Math.random()*W}if(f.x>W+10)f.x=-10;if(f.x<-10)f.x=W+10});draw();raf=on?requestAnimationFrame(tick):0}
-  const ro2=new ResizeObserver(size);ro2.observe(sec);
+    ctx.strokeStyle='#8ab9ff';ctx.lineWidth=1.1;ctx.lineCap='round';ctx.setTransform(Math.cos(f.rot),Math.sin(f.rot),-Math.sin(f.rot),Math.cos(f.rot),f.x,f.y);ctx.beginPath();
+    for(let i=0;i<6;i++){const c=Math.cos(i*1.0472),s=Math.sin(i*1.0472),L=f.s*2,M=f.s*1.2;ctx.moveTo(0,0);ctx.lineTo(-s*L,-c*L)}ctx.stroke();ctx.setTransform(1,0,0,1,0,0)};
+  function draw(){ctx.clearRect(0,0,W,H);for(const f of fl)flake(f);ctx.globalAlpha=1}
+  function tick(t){raf=0;if(!on)return;raf=requestAnimationFrame(tick);if(t-lt<32)return;lt=t;
+    for(const f of fl){f.y+=f.v;f.d+=.02;f.x+=Math.sin(f.d)*.5;f.rot+=.008;if(f.y>H+10){f.y=-10;f.x=Math.random()*W}if(f.x>W+10)f.x=-10;else if(f.x<-10)f.x=W+10}draw()}
+  const ro2=new ResizeObserver(size);ro2.observe(cv);
   if(reduce)return;
-  const vo=new IntersectionObserver(es=>{on=es[0].isIntersecting&&!document.hidden;if(on&&!raf)raf=requestAnimationFrame(tick)});vo.observe(sec);
-  document.addEventListener('visibilitychange',()=>{on=!document.hidden&&sec.getBoundingClientRect().bottom>0&&sec.getBoundingClientRect().top<innerHeight;if(on&&!raf)raf=requestAnimationFrame(tick)});
+  const start=()=>{if(on&&!raf)raf=requestAnimationFrame(tick)};
+  const vo=new IntersectionObserver(es=>{on=es[0].isIntersecting&&!document.hidden;start()});vo.observe(sec);
+  document.addEventListener('visibilitychange',()=>{const r=sec.getBoundingClientRect();on=!document.hidden&&r.bottom>0&&r.top<innerHeight;start()});
 });
 /* ===== Phone menu ===== */
 const mb=$('menuBtn'),mn=$('mnav');
@@ -681,7 +696,7 @@ addEventListener('resize',()=>{if(innerWidth>860&&!mn.hidden)setMenu(false)});
 const PROFILE=`Ajith Raju, Agentic AI Engineer (AI & LLM Systems). Location: Parsippany, NJ (Eastern Time). Email: ajith1997raju@gmail.com. LinkedIn: https://www.linkedin.com/in/rajus75/ GitHub: https://github.com/Ajith-Suraparaju
 Summary: 6+ years building production ML and data systems; the last 2.5 years focused on LLM applications and agentic AI in regulated financial and healthcare environments.
 Current: Agentic AI Engineer, Cognizant, June 2024-present, Newark NJ, financial-services client, Enterprise Agentic AI & RAG Platform (AWS, Snowflake). LangGraph multi-agent workflows automated 12 analyst workflows (~4 hours to under 20 minutes); retrieval recall@10 0.71 to 0.88; groundedness 72% to 91%; GraphRAG on Neo4j (+25% multi-hop) and ColPali for scanned PDFs (+30% table Q&A); 6 MCP servers with RBAC, PII redaction, prompt-injection filtering, audit logging; fine-tuned Llama 3.1 8B with QLoRA (+18% F1, ~65% lower inference cost); served 400+ users at p95 TTFT under 800 ms, LLM spend cut ~35%; LangSmith tracing and LLM-as-judge CI gates halved debug time; Kafka/Airflow/PySpark pipelines, compute cost -30%.
-PROJECT - AI Playground (No-Code Analytics & Dashboarding): a PhD research project at the University of the Cumberlands (2026). Ajith took a real-world e-commerce scenario, talked with people in his network who work in e-commerce about their reporting needs, then designed and built, end to end, a self-service platform where non-technical users ask in plain English and get analytics, charts and dashboards; LangGraph text-to-SQL agent on Snowflake grounded in a business glossary; automatic chart selection; conversational dashboards; row-level access control, query guardrails, LangSmith tracing. Public demo: https://ai.ajithraju.com/
+PROJECT - AI Playground (No-Code Analytics & Dashboarding): a PhD research project at the University of the Cumberlands (2026). Ajith took a real-world e-commerce scenario, talked with people in his network who work in e-commerce about their reporting needs, then designed and built, end to end, Marketplace AI: an agentic assistant over 1M e-commerce orders (8 tables) in a DuckDB warehouse; LangGraph supervisor routing to a self-repairing SQL analyst, a RAG knowledge agent (Chroma, FAISS) and an ML predictor (scikit-learn, PyTorch); refunds over R$500 pause for human approval; every answer shows its tool steps and a 3D vector view; FastAPI with JWT serving nine AI capabilities; MCP server; LoRA/QLoRA fine-tuning; Gemini and OpenRouter LLMs; daily AI budget with cached answers. Public demo: https://ai.ajithraju.com/chat
 Previous: ML Engineer, Barclays, May 2023-Feb 2024, Whippany NJ: Databricks ML platform, release cycles -40%, fraud AUC 0.87 to 0.92, ~22% fewer false positives, APIs under 100 ms, MLflow for 25+ models, Kafka streaming, Terraform. Software Engineer, Medtronic, June 2020-Aug 2022, Bengaluru India: real-time Kafka/PySpark healthcare pipelines, AWS Glue/EMR ETL, Snowpipe, ~$50K/yr storage savings.
 Skills: LangGraph, LangChain, MCP, tool calling, Agentic RAG, prompt engineering, OpenAI, Anthropic; embeddings, hybrid search, re-ranking, GraphRAG (Neo4j), ColPali, pgvector, Snowflake Cortex; PyTorch, Hugging Face, LoRA/QLoRA, TensorFlow, Scikit-learn, XGBoost; LangSmith, LLM evaluation, MLflow, Docker, Kubernetes, GitHub Actions, Terraform; Python (FastAPI, Pydantic, asyncio, PyTest), SQL, Java; AWS, GCP, Databricks, Snowflake, Spark, Airflow, Kafka, dbt.
 Education: PhD in Artificial Intelligence in progress, University of the Cumberlands (Aug 2026 - expected Dec 2029); MS Information Systems, Indiana Wesleyan University (Oct 2022 - Apr 2024); BTech Computer Science, Sri Venkateswara University (2016-2020).
@@ -713,8 +728,8 @@ const FAQ=[
  [['why','change','looking','ending','weakness'],'Ajith would be happy to discuss that directly. Please email him at ajith1997raju@gmail.com.'],
  [['currently working','working now','designation','employed'],'Yes, Ajith is currently working as an Agentic AI Engineer at Cognizant.'],
  [['client','stakeholder','communicat'],'Yes. At Cognizant, Ajith works directly with a financial-services client and its analysts. For his AI Playground research project, he also talked with people who work in e-commerce about their reporting needs before building it.'],
- [['playground','dashboard','no-code','text-to-sql','sql','demo','research','phd project'],'AI Playground is Ajith\'s PhD research project at the University of the Cumberlands: a no-code analytics platform where users ask in plain English and get analytics, charts and dashboards, using a LangGraph text-to-SQL agent. Try the public demo at ai.ajithraju.com.'],
- [['best project','favorite project','favourite project','top project','proudest','case stud'],'Ajith\'s top projects are on this page under Selected work: an agentic AI platform that cut analyst work from about 4 hours to under 20 minutes, a no-code analytics platform built as PhD research, and a fraud-detection ML platform that ships models 40% faster.'],
+ [['playground','dashboard','no-code','text-to-sql','sql','demo','research','phd project'],'AI Playground is Ajith\'s PhD research project at the University of the Cumberlands: Marketplace AI, where LangGraph agents answer plain-English questions over 1M e-commerce orders using SQL, policy search and ML models, and show every step. Try it at ai.ajithraju.com/chat.'],
+ [['best project','favorite project','favourite project','top project','proudest','case stud'],'Ajith\'s top projects are on this page under Selected work: an agentic AI platform that cut analyst work from about 4 hours to under 20 minutes, Marketplace AI, an agentic assistant over 1M e-commerce orders built as PhD research, and a fraud-detection ML platform that ships models 40% faster.'],
  [['production'],'Yes. Ajith runs AI agents in production for 400+ users at Cognizant, ran 25+ production ML models at Barclays, and built real-time healthcare pipelines at Medtronic.'],
  [['challeng','difficult project'],'At Cognizant, RAG answers weren\'t reliable enough for analysts. Ajith rebuilt retrieval and added a self-checking agent loop, raising recall@10 from 0.71 to 0.88 and groundedness from 72% to 91%.'],
  [['strength','good fit',' fit '],'Ajith\'s strengths are building production-grade AI systems end to end, measuring quality with evaluation, and cutting cost and latency, shown by 12 workflows automated and 91% answer groundedness.'],
